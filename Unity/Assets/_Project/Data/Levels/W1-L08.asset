@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a6b5b8b73877e269fb1dc401566037, type: 3}
+  m_Name: W1-L08
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.LevelDefinition
+  levelId: W1-L08
+  displayName: Double Trouble
+  world: 1
+  index: 8
+  sceneName: W1-L08
+  theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
+  difficulty: 2
+  parTime: 18
+  trapTags:
+  - spikes
+  - hidden-spikes
+  - falling-ceiling
+  - decoy-spikes
+  checkpointCount: 0
+  solutionRoute: 'R
+
+    @x>7.6; J
+
+    @x>17.5; J
+
+    @x>26.5; J
+
+    @x>38.0; S; @t0.9
+
+    R; @x>38.6; J'
+  designNotes: Hop, hop, hop, wait for the crusher... then don't jump the last spikes.

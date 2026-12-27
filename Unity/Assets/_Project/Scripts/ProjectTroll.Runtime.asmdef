@@ -1,0 +1,10 @@
+{
+  "name": "ProjectTroll.Runtime",
+  "rootNamespace": "ProjectTroll",
+  "references": ["Unity.InputSystem", "Unity.2D.PixelPerfect"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "autoReferenced": true
+}

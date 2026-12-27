@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07f1d478f8998df3b7a9d0ee7721d48, type: 3}
+  m_Name: w1_meadow
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.WorldTheme
+  displayName: The Training Ground
+  ground: {fileID: 21300000, guid: e7445546064b51dafa6234110a2686eb, type: 3}
+  groundCracked: {fileID: 21300000, guid: 7a7b0d0796bb66074999c1875d98c958, type: 3}
+  platform: {fileID: 21300000, guid: e4b740074db3cf53680d4b9a4863708c, type: 3}
+  wall: {fileID: 21300000, guid: 1cafa8b9ff05c7f46bf85404c222701b, type: 3}
+  sky: {fileID: 21300000, guid: 660a1b6b9e2c83f6c9d972bb907c1aed, type: 3}
+  clouds: {fileID: 21300000, guid: 52955e649936685cbbe09059c66e2333, type: 3}
+  far: {fileID: 21300000, guid: e5db27f52878e19ac8c3bb47135be10d, type: 3}
+  mid: {fileID: 21300000, guid: 12a7c4a1d7cc3374b81c7caefd6555fc, type: 3}
+  pitFill: {fileID: 0}
+  cameraBackground: {r: 0.7058824, g: 0.8627451, b: 0.96862745, a: 1}
+  cloudParallax: 0.9
+  farParallax: 0.8
+  midParallax: 0.55
+  cloudDrift: 0.25
+  decorations:
+  - {fileID: 21300000, guid: b2ef825ede74eac499cf6ebc3e3ffab1, type: 3}
+  - {fileID: 21300000, guid: b1f84d9b3e62b7781a4018b7950d5df1, type: 3}
+  - {fileID: 21300000, guid: fe824620e7a567c5d9df5af2867b34e9, type: 3}
+  - {fileID: 21300000, guid: f17d34db36fc8035a8b93435d3e9830d, type: 3}
+  - {fileID: 21300000, guid: a00506372daf6066390a4d9226a190d3, type: 3}
+  - {fileID: 21300000, guid: 9cdf89c42ee491d1aa1a1419a236ee4e, type: 3}

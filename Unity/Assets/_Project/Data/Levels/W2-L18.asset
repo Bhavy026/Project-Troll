@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a6b5b8b73877e269fb1dc401566037, type: 3}
+  m_Name: W2-L18
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.LevelDefinition
+  levelId: W2-L18
+  displayName: Rhythm
+  world: 2
+  index: 18
+  sceneName: W2-L18
+  theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
+  difficulty: 3
+  parTime: 27
+  trapTags:
+  - timed-spikes
+  - decoy-spikes
+  - fake-checkpoint
+  checkpointCount: 0
+  solutionRoute: 'R
+
+    @x>8.6; S; @safe0.9; R
+
+    @x>14.4; S; @safe0.9; R
+
+    @x>20.4; S; @safe0.9; R
+
+    @x>26.4; S; @safe0.9; R
+
+    @x>32.4; S; @safe0.9; R
+
+    @x>52.6; J'
+  designNotes: A corridor of spikes rising in a wave, then two lies in a row.

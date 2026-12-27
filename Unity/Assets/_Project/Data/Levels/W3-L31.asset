@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a6b5b8b73877e269fb1dc401566037, type: 3}
+  m_Name: W3-L31
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.LevelDefinition
+  levelId: W3-L31
+  displayName: Gauntlet
+  world: 3
+  index: 31
+  sceneName: W3-L31
+  theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
+  difficulty: 5
+  parTime: 31
+  trapTags:
+  - falling-ceiling
+  - trapdoor
+  - checkpoint
+  - timed-spikes
+  - disappearing-floor
+  - hesitation
+  - decoy-crusher
+  - decoy-spikes
+  - plank
+  - hidden-spikes
+  - fake-checkpoint
+  - hidden-block
+  checkpointCount: 2
+  solutionRoute: 'R
+
+    @x>7.1; J
+
+    @x>17.0; S; @t0.9
+
+    R; @x>17.6; J
+
+    @x>26.9; J
+
+    @x>39.6; S; @safe1.2; R
+
+    @x>48.1; J
+
+    @x>77.0; J
+
+    @g; J
+
+    @x>90.4; J0.12
+
+    @x>99.5; J
+
+    @x>106.6; J'
+  designNotes: Every trick in the castle in one run, with two checkpoints.

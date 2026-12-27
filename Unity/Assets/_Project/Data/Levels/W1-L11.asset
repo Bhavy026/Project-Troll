@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a6b5b8b73877e269fb1dc401566037, type: 3}
+  m_Name: W1-L11
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.LevelDefinition
+  levelId: W1-L11
+  displayName: The Long Walk
+  world: 1
+  index: 11
+  sceneName: W1-L11
+  theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
+  difficulty: 3
+  parTime: 24
+  trapTags:
+  - spikes
+  - falling-ceiling
+  - disappearing-floor
+  - checkpoint
+  - moving-platform
+  - hidden-spikes
+  - decoy-spikes
+  checkpointCount: 1
+  solutionRoute: 'R
+
+    @x>6.6; J
+
+    @x>15.1; J
+
+    @x>25.0; S; @t0.9
+
+    R; @x>25.6; J
+
+    @x>33.1; J
+
+    @x>45.9; S
+
+    @x>55.6; @t0.3; R
+
+    @x>60.5; J'
+  designNotes: Everything so far in one run, with a real checkpoint before the platform.

@@ -1,0 +1,972 @@
+{
+ "ppu": 16,
+ "sprites": [
+  {
+   "path": "Characters/Player/player_fall.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_idle_0.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_idle_1.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_idle_2.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_idle_3.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_jump.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_land.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_run_0.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_run_1.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_run_2.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_run_3.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_run_4.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Characters/Player/player_run_5.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.4583333333333333
+   ]
+  },
+  {
+   "path": "Environments/w1_meadow/bg_clouds.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Environments/w1_meadow/bg_far.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w1_meadow/bg_mid.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w1_meadow/bg_sky.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Environments/w1_meadow/deco_bush.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w1_meadow/deco_flower_red.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w1_meadow/deco_flower_yellow.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w1_meadow/deco_rock.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w1_meadow/deco_sign.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w1_meadow/deco_tuft.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w2_foundry/bg_clouds.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Environments/w2_foundry/bg_far.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w2_foundry/bg_mid.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w2_foundry/bg_sky.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Environments/w2_foundry/deco_barrel.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w2_foundry/deco_crate.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w2_foundry/deco_lamp.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w2_foundry/deco_pipes.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w2_foundry/lava.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "path": "Environments/w3_castle/bg_clouds.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Environments/w3_castle/bg_far.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w3_castle/bg_mid.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w3_castle/bg_sky.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Environments/w3_castle/deco_candles.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w3_castle/deco_pillar.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w3_castle/deco_rubble.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Environments/w3_castle/deco_torch.png",
+   "border": [],
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "path": "Tilesets/w1_meadow/ground.png",
+   "border": [
+    4,
+    4,
+    4,
+    10
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/ground_cracked.png",
+   "border": [
+    4,
+    4,
+    4,
+    10
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/platform.png",
+   "border": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_00_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_00_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_01_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_01_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_02_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_02_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_03_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_03_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_04_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_04_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_05_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_05_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_06_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_06_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_07_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_07_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_08_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_08_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_09_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_09_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_10_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_10_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_11_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_11_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_12_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_12_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_13_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_13_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_14_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_14_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_15_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/tiles/g_15_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w1_meadow/wall.png",
+   "border": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/ground.png",
+   "border": [
+    4,
+    4,
+    4,
+    10
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/ground_cracked.png",
+   "border": [
+    4,
+    4,
+    4,
+    10
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/platform.png",
+   "border": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_00_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_00_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_01_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_01_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_02_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_02_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_03_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_03_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_04_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_04_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_05_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_05_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_06_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_06_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_07_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_07_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_08_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_08_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_09_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_09_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_10_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_10_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_11_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_11_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_12_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_12_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_13_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_13_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_14_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_14_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_15_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/tiles/g_15_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w2_foundry/wall.png",
+   "border": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/ground.png",
+   "border": [
+    4,
+    4,
+    4,
+    10
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/ground_cracked.png",
+   "border": [
+    4,
+    4,
+    4,
+    10
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/platform.png",
+   "border": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_00_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_00_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_01_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_01_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_02_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_02_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_03_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_03_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_04_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_04_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_05_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_05_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_06_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_06_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_07_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_07_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_08_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_08_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_09_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_09_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_10_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_10_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_11_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_11_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_12_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_12_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_13_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_13_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_14_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_14_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_15_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/tiles/g_15_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Tilesets/w3_castle/wall.png",
+   "border": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Traps/checkpoint_off.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/checkpoint_on.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/crusher.png",
+   "border": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Traps/lift.png",
+   "border": [
+    3,
+    0,
+    3,
+    0
+   ],
+   "pivot": []
+  },
+  {
+   "path": "Traps/portal_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/portal_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/portal_2.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/portal_3.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/spikes.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/spikes_tile.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/pixel.png",
+   "border": [],
+   "pivot": []
+  }
+ ]
+}

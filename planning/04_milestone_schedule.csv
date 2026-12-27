@@ -1,0 +1,10 @@
+Milestone,Planned period,Deliverables,Exit criteria,Status
+M1 Pre-production,Weeks 1-2,"GDD; architecture; visual references; repository","Scope and first level defined",Not started
+M2 Foundation,Weeks 3-4,"Unity project; input; bootstrap; player prefab; build profiles","Basic scene builds for Windows and Linux",Not started
+M3 Core gameplay,Weeks 5-7,"Movement; jump; death; respawn; camera","Test course completable",Not started
+M4 Trap framework,Weeks 8-10,"Trap lifecycle; triggers; reset; five traps","Reusable traps work without player-code changes",Not started
+M5 Art and worlds,Weeks 11-14,"Character; tilesets; trap art; UI direction","Consistent art kit for three worlds",Not started
+M6 Level production,Weeks 15-18,"36 levels; progression; checkpoints","All levels playable and validated",Not started
+M7 UI/audio/platform,Weeks 19-20,"Menus; settings; audio; optional Steam features","Complete game loop works offline",Not started
+M8 QA,Weeks 21-22,"Platform testing; gameplay QA; performance report","No release-blocking bugs",Not started
+M9 Release preparation,Weeks 23-24,"Store page; builds; trailer; Steam review","Release requirements met",Not started

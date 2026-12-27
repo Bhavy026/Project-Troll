@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07f1d478f8998df3b7a9d0ee7721d48, type: 3}
+  m_Name: w2_foundry
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.WorldTheme
+  displayName: The Betrayal
+  ground: {fileID: 21300000, guid: b6abc85f61545ab2aac88f932056e515, type: 3}
+  groundCracked: {fileID: 21300000, guid: 0a2d191c172bd10c48bed7d3cdfe9af9, type: 3}
+  platform: {fileID: 21300000, guid: b5a22e0dc04814dfba576bf2e48a1bff, type: 3}
+  wall: {fileID: 21300000, guid: 115f0ce3127705fcd8e51d3516f70512, type: 3}
+  sky: {fileID: 21300000, guid: 40fac198ae152ba4688063004fd2d3fc, type: 3}
+  clouds: {fileID: 21300000, guid: 1caeb114e5d615daa999088620164ac3, type: 3}
+  far: {fileID: 21300000, guid: 5b9c772a83b7a6486aa6e48ec9aadf7f, type: 3}
+  mid: {fileID: 21300000, guid: 7bfebdbef4affbc34aebd37a5594e8db, type: 3}
+  pitFill: {fileID: 21300000, guid: 38d358c43e791d1a89893339caf08715, type: 3}
+  cameraBackground: {r: 0.22745098, g: 0.10980392, b: 0.14901961, a: 1}
+  cloudParallax: 0.9
+  farParallax: 0.8
+  midParallax: 0.55
+  cloudDrift: 0.25
+  decorations:
+  - {fileID: 21300000, guid: 89fd533a517f0db7194b41bca02706de, type: 3}
+  - {fileID: 21300000, guid: 129b4a0ef72903c14991ae271a5c4fc9, type: 3}
+  - {fileID: 21300000, guid: faa0c595198c761c09d4163e0d54289d, type: 3}
+  - {fileID: 21300000, guid: d3522306aea4eef9a8b98067edcff6db, type: 3}

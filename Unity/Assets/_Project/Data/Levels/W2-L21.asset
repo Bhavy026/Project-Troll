@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a6b5b8b73877e269fb1dc401566037, type: 3}
+  m_Name: W2-L21
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.LevelDefinition
+  levelId: W2-L21
+  displayName: Rush Hour
+  world: 2
+  index: 21
+  sceneName: W2-L21
+  theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
+  difficulty: 3
+  parTime: 25
+  trapTags:
+  - trapdoor
+  - falling-ceiling
+  - checkpoint
+  - lava
+  - hesitation
+  - decoy-crusher
+  - moving-platform
+  checkpointCount: 1
+  solutionRoute: 'R
+
+    @x>8.9; J
+
+    @x>19.0; S; @t0.9
+
+    R; @x>19.6; J
+
+    @x>30.1; J
+
+    @x>39.9; J
+
+    @x>56.5; S; @px>60.5; @px<60.0; R; @x>58.5; S
+
+    @x>65.5; R; J'
+  designNotes: Trapdoors, a press, a fake press and a shuttle over lava.

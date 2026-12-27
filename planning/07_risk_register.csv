@@ -1,0 +1,11 @@
+Risk ID,Risk,Impact,Likelihood,Mitigation,Owner,Status
+R01,Scope creep,High,Medium,Lock version 1.0 scope and defer extras,Solo developer,Open
+R02,Trap framework overengineering,Medium,Medium,Prototype five traps before abstraction,Solo developer,Open
+R03,Repetitive level design,High,Medium,Introduce mechanics progressively and blind playtest,Solo developer,Open
+R04,Linux compatibility,High,Medium,Build and test Linux from foundation phase,Solo developer,Open
+R05,Save corruption,High,Low,Versioned schema atomic writes and backups,Solo developer,Open
+R06,Unfair or confusing traps,High,Medium,Deterministic retries and external playtests,Solo developer,Open
+R07,Art production delays,Medium,High,Reusable tilesets and fixed sprite standards,Solo developer,Open
+R08,Burnout,High,Medium,Sustainable work rhythm and contingency buffer,Solo developer,Open
+R09,Low launch visibility,High,Medium,Prepare store page and marketing before release,Solo developer,Open
+R10,Third-party asset licensing,High,Low,Track license and source for every asset,Solo developer,Open

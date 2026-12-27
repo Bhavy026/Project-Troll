@@ -1,0 +1,19 @@
+Trap ID,Trap Name,Activation,States,Damage/Failure,Reset Behaviour,Implemented,Tested,Notes
+T01,Hidden spikes,Player trigger,Dormant/Triggered/Active/Reset,Player death,Reset with level,Yes - HiddenSpikes (M4),Yes - HiddenSpikesKillPlayerWhoWalksIn; HiddenSpikesCanBeJumped,Fired by a TrapTrigger placed just before the spikes; fair hitbox smaller than art
+T02,Disappearing floor,Player contact,Stable/Triggered/Falling/Reset,Fall or death,Restore on restart,Yes - DisappearingFloor (M4),Yes - DisappearingFloorDropsPlayerStandingOnIt; DisappearingFloorIgnoresBumpsFromBelow,Fires when stood on; flickers for triggerDelay (0.25 s) as a warning; optional timed return
+T03,Falling ceiling,Player zone,Dormant/Triggered/Falling/Reset,Player death,Restore on restart,Yes - FallingCeiling (M4),Yes - FallingCeilingCrushesPlayerUnderneath; FallingCeilingLandsAndBecomesSolidGround; RunningIntoCeilingTriggerAtFullSpeedGetsYouCrushed,Hazard while falling; becomes solid ground after landing
+T04,Moving platform,Timer or trigger,Idle/Moving/Returning,Fall or death,Return to initial position,Yes - MovingPlatform (M4),Yes - MovingPlatformCarriesPlayerAcrossThePit; MovingPlatformReturnsToStartOnReset,Always-moving (timer) or start-on-step (trigger); one-way or ping-pong (returning); carries riders
+T05,Fake exit,Player approach,Idle/Triggered/Relocating,No damage; deception,Reset to authored position,Yes - FakeExit (M4),Yes - FakeExitRunsAwayWhenApproachedWithoutHurting,Door flees to relocateOffset when approached; carries the real LevelExit; no damage
+T06,Falling platform,Player contact,Stable/Cracking/Falling/Reset,Fall or death,Restore on restart,,,
+T07,Fake checkpoint,Player contact,Idle/Triggered/Reset,Progress deception only if fair,Reset according to design,Yes (M6),Yes - FakeCheckpointRaisesItsFlagButSavesNothing,"Checkpoint.fake (grid 'K'). Raises its flag like a real one, sets no respawn, springs nearby traps via a TrapTrigger; lowers again on death. Real ones: grid 'C'."
+T08,Timed hazard,Timer or trigger,Idle/Warn/Active/Cooldown,Player death,Return to idle,Yes - TimedSpikes (M6),Yes - TimedSpikesCycleAndOnlyHurtWhileUp; level routes W2-L14/L18,Visible spikes on a fixed level-time cycle with a short peek warning; grid char 't'; header 'timed: down up stagger'
+T09,Triggered laser,Player zone,Dormant/Aiming/Firing/Cooldown,Player death,Reset on restart,,,
+T10,Sliding wall,Player zone,Dormant/Moving/Reset,Crush or block route,Restore position,,,
+T11,Trapdoor,Player contact,Closed/Opening/Open/Reset,Fall or death,Restore on restart,Yes - DisappearingFloor fired by a trigger (M6),"Yes - level routes W1-L10, W3-L25 etc.",Grid char 'D'; drops instantly when its '!' trigger fires; a low trigger (2 tall) can be jumped over
+T12,Teleport trap,Player trigger,Dormant/Triggered/Active/Reset,Displacement or death,Reset to initial state,,,
+T13,Collapsing bridge,Player contact,Stable/Cracking/Collapsed/Reset,Fall or death,Restore on restart,,,
+T14,Delayed hazard chain,Sequenced trigger,Idle/Sequence/Complete/Reset,Player death,Reset sequence,,,
+T15,Combined trap,Multiple conditions,Configured state machine,Depends on composition,Reset all children,,,
+T16,Hesitation trigger,Player stands in the column 0.45 s,Armed/Fired,Fires linked traps,Re-arms on reset,Yes (M6),Yes - SensesTricksBehaveAsDesigned,"TrapTrigger.dwellTime, grid '%'. Punishes waiting where the player feels safe."
+T17,Hidden block,Player bumps it,Hidden/Revealed,Blocks a jump,Hidden again on reset,Yes (M6),Yes - SensesTricksBehaveAsDesigned,"HiddenBlock.cs, grid 'i'. Placed in the arc of the obvious jump; a smaller hop passes under."
+T18,Plank that drops,Player lands on it,Solid/Flicker/Gone,Fall,Returns on reset,Yes (M6),Yes - level routes,"DisappearingFloor on plank art, grid 'P'. Looks exactly like a normal plank; holds 0.3 s."

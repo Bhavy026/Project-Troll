@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07f1d478f8998df3b7a9d0ee7721d48, type: 3}
+  m_Name: w3_castle
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.WorldTheme
+  displayName: The Final Nightmare
+  ground: {fileID: 21300000, guid: 07c023c3cb74e3f4f965e35046f06b3a, type: 3}
+  groundCracked: {fileID: 21300000, guid: ee6cb4f0c1365f2b3b75e85494db0565, type: 3}
+  platform: {fileID: 21300000, guid: bdd7d770ba3198e168ced892b86a4eaf, type: 3}
+  wall: {fileID: 21300000, guid: 9af8b961a92d9d04b9be27600e5cd79d, type: 3}
+  sky: {fileID: 21300000, guid: 5cb0948b0c88938ed9e84176e04af6c7, type: 3}
+  clouds: {fileID: 21300000, guid: 41224f11b77f115b6b111abff0297f78, type: 3}
+  far: {fileID: 21300000, guid: 764e3a737c7633d06bdeaeefe8f76b5c, type: 3}
+  mid: {fileID: 21300000, guid: 38b3e1de8b4758b73a1aba2d7fef794a, type: 3}
+  pitFill: {fileID: 0}
+  cameraBackground: {r: 0.10980392, g: 0.08627451, b: 0.20392157, a: 1}
+  cloudParallax: 0.9
+  farParallax: 0.8
+  midParallax: 0.55
+  cloudDrift: 0.25
+  decorations:
+  - {fileID: 21300000, guid: 56f988c8cb973d8ad9c667b692af83a6, type: 3}
+  - {fileID: 21300000, guid: cb33382a9c0aea195a4246942567024e, type: 3}
+  - {fileID: 21300000, guid: 9b7a58f586ce9cbb8b4b2e3d03ad7943, type: 3}
+  - {fileID: 21300000, guid: 47b0d564b750302b7b220847d403c4ef, type: 3}

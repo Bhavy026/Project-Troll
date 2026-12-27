@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a6b5b8b73877e269fb1dc401566037, type: 3}
+  m_Name: W2-L24
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.LevelDefinition
+  levelId: W2-L24
+  displayName: Foreman
+  world: 2
+  index: 24
+  sceneName: W2-L24
+  theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
+  difficulty: 4
+  parTime: 33
+  trapTags:
+  - lava
+  - timed-spikes
+  - moving-platform
+  - checkpoint
+  - falling-ceiling
+  - disappearing-floor
+  - hidden-spikes
+  - decoy-spikes
+  - fake-checkpoint
+  - fake-exit
+  checkpointCount: 1
+  solutionRoute: 'R
+
+    @x>7.1; J
+
+    @x>16.6; S; @safe1.2; R
+
+    @x>24.5; S; @px>28.5; @px<28.0; R; @x>26.5; S
+
+    @x>37.5; R; J
+
+    @x>52.0; S; @t0.9
+
+    R; @x>52.6; J
+
+    @x>60.1; J
+
+    @x>69.5; J
+
+    @x>86.6; J
+
+    @x>103.6; J'
+  designNotes: World 2 finale. Ends with a fake flag and a runaway exit.

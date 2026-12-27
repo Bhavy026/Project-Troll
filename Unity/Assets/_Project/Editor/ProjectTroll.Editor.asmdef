@@ -1,0 +1,10 @@
+{
+  "name": "ProjectTroll.Editor",
+  "rootNamespace": "ProjectTroll",
+  "references": ["ProjectTroll.Runtime", "Unity.2D.PixelPerfect"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "autoReferenced": false
+}

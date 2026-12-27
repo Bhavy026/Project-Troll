@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a6b5b8b73877e269fb1dc401566037, type: 3}
+  m_Name: W3-L36
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.Levels.LevelDefinition
+  levelId: W3-L36
+  displayName: The Final Nightmare
+  world: 3
+  index: 36
+  sceneName: W3-L36
+  theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
+  difficulty: 5
+  parTime: 42
+  trapTags:
+  - lava
+  - hidden-spikes
+  - decoy-spikes
+  - trapdoor
+  - falling-ceiling
+  - checkpoint
+  - decoy-floor
+  - disappearing-floor
+  - timed-spikes
+  - hesitation
+  - decoy-crusher
+  - moving-platform
+  - plank
+  - fake-checkpoint
+  - fake-exit
+  checkpointCount: 2
+  solutionRoute: 'R
+
+    @x>7.1; J
+
+    @x>16.5; J
+
+    @x>36.0; S; @t0.9
+
+    R; @x>36.6; J
+
+    @x>54.1; J
+
+    @x>63.6; S; @safe1.2; R
+
+    @x>83.5; S; @px>87.5; @px<87.0; R; @x>85.5; S
+
+    @x>94.5; R; J
+
+    @x>103.0; J
+
+    @g; J
+
+    @x>115.6; J
+
+    @x>126.9; J
+
+    @x>152.6; J'
+  designNotes: 'The finale: every lie and every truth in the game, two checkpoints, and one last runaway exit.'
