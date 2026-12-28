@@ -19,26 +19,35 @@ MonoBehaviour:
   sceneName: W2-L19
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 3
-  parTime: 22
+  parTime: 25
   trapTags:
   - moving-platform
   - hidden-spikes
   - fake-checkpoint
   - trapdoor
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
-    @x>12.9; S
+    @x>5.4; S; @arrow5
+
+    J
+
+    @g; R
+
+    R
+
+    @x>24.9; S
 
     @y>9.65; R
 
-    @x>17.5; J
+    @x>29.5; J
 
-    @x>35.0; S
+    @x>47.0; S
 
-    @py>4; @py<3.3; R; @x>36.9; S
+    @py>4; @py<3.3; R; @x>48.9; S
 
     @y>7.66; R
 
-    @x>38.6; J'
+    @x>50.6; J'
   designNotes: Ride up, mind the spikes, ride up again. The flag at the top is not your friend.

@@ -19,15 +19,24 @@ MonoBehaviour:
   sceneName: W1-L09
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 2
-  parTime: 15
+  parTime: 18
   trapTags:
   - fake-exit
   - decoy-spikes
   - trapdoor
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
-    @x>29.0; J
+    @x>5.4; S; @arrow5
 
-    @x>35.5; J'
+    J
+
+    @g; R
+
+    R
+
+    @x>41.0; J
+
+    @x>47.5; J'
   designNotes: The exit runs away up the steps. On the way, the spikes are harmless; the jump over them isn't.

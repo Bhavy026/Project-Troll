@@ -18,13 +18,6 @@ namespace ProjectTroll.UI
         public const int Layer = 5; // Unity's built-in "UI" layer
         private static readonly Vector3 Origin = new Vector3(5000f, 5000f, 0f);
 
-        private static readonly string[] Taunts =
-        {
-            "THAT LOOKED SAFE.", "TRUST ISSUES?", "THE FLOOR SAYS HI.", "CLASSIC.", "WHO PUT THAT THERE?",
-            "SO CLOSE. NOT REALLY.", "DID YOU SEE IT COMING?", "AGAIN!", "IT WAS FINE A SECOND AGO.",
-            "YOUR SENSES LIED.", "OOPS.", "THE STATUE WAS WATCHING.", "LOOK UP NEXT TIME.",
-        };
-
         public static GameUI Instance { get; private set; }
         /// <summary>True while any screen is open (gameplay input is ignored).</summary>
         public static bool BlocksGameplayInput => Instance != null && Instance.stack.Count > 0;
@@ -34,6 +27,7 @@ namespace ProjectTroll.UI
         public int ScreenCount => stack.Count;
         public string HudLevelText => hudLevel != null ? hudLevel.Text : "";
         public string HudDeathsText => hudDeaths != null ? hudDeaths.Text : "";
+        public string DeathTauntText => deathTaunt != null && deathTaunt.gameObject.activeSelf ? deathTaunt.Text : "";
         public string DeathPopText => deathPop != null && deathPop.gameObject.activeSelf ? deathPop.Text : "";
 
         private readonly List<UiScreen> stack = new List<UiScreen>();
@@ -42,9 +36,9 @@ namespace ProjectTroll.UI
         private bool paused;
 
         private GameObject hud;
-        private PixelText hudLevel, hudDeaths, hudTime, banner, bannerSub, deathPop, deathTaunt;
+        private PixelText hudLevel, hudDeaths, hudTime, banner, bannerSub, deathPop, deathTaunt, saveWarning;
         private float bannerUntil = -1f, deathPopUntil = -1f;
-        private int tauntIndex;
+        private int shownDeaths = -1, shownTenths = -1;
 
         public static GameUI Ensure()
         {
@@ -174,6 +168,7 @@ namespace ProjectTroll.UI
         {
             CloseAll();
             SetHud(true);
+            shownDeaths = shownTenths = -1;
             if (level == null) return;
             hudLevel.Text = $"{level.levelId}  {level.displayName.ToUpperInvariant()}";
             banner.Text = level.displayName.ToUpperInvariant();
@@ -181,11 +176,11 @@ namespace ProjectTroll.UI
             bannerUntil = Time.unscaledTime + 2.4f;
         }
 
-        public void OnDeath(int deaths)
+        public void OnDeath(int deaths, string cause = "other", int totalDeaths = 0)
         {
             deathPop.Text = $"DEATH {deaths}";
-            deathTaunt.Text = Taunts[tauntIndex++ % Taunts.Length];
-            deathPopUntil = Time.unscaledTime + 1.1f;
+            deathTaunt.Text = DeathQuotes.Pick(cause, deaths, totalDeaths);
+            deathPopUntil = Time.unscaledTime + 1.6f;
         }
 
         public void ShowResults(LevelDefinition level, float time, int deaths, bool newBest, float autoContinue, Action onContinue)
@@ -229,6 +224,7 @@ namespace ProjectTroll.UI
             bannerSub = PixelText.Create(hud.transform, "BannerSub", new Vector2(0f, 2.3f), "", Color.white, TextAlign.Center);
             deathPop = PixelText.Create(hud.transform, "DeathPop", new Vector2(0f, 2.2f), "", UiColors.Bad, TextAlign.Center, 2);
             deathTaunt = PixelText.Create(hud.transform, "DeathTaunt", new Vector2(0f, 1.5f), "", Color.white, TextAlign.Center);
+            saveWarning = PixelText.Create(hud.transform, "SaveWarning", new Vector2(0f, -5.3f), "CAN'T SAVE PROGRESS", UiColors.Bad, TextAlign.Center);
             hud.SetActive(false);
         }
 
@@ -252,13 +248,16 @@ namespace ProjectTroll.UI
             if (hud == null || !hud.activeSelf) return;
             var runner = LevelRunner.Current;
             if (runner == null) { SetHud(false); return; }
-            hudDeaths.Text = runner.Deaths.ToString();
-            hudTime.Text = UiScreen.FormatTime(runner.ElapsedTime);
+            // Strings only when the numbers change (the timer shows tenths): no garbage on most frames.
+            if (runner.Deaths != shownDeaths) { shownDeaths = runner.Deaths; hudDeaths.Text = shownDeaths.ToString(); }
+            int tenths = Mathf.FloorToInt(runner.ElapsedTime * 10f);
+            if (tenths != shownTenths) { shownTenths = tenths; hudTime.Text = UiScreen.FormatTime(tenths / 10f); }
+            bool saveFailed = GameProgress.SaveError != null;
+            if (saveWarning.gameObject.activeSelf != saveFailed) saveWarning.gameObject.SetActive(saveFailed);
             float now = Time.unscaledTime;
             bool showBanner = now < bannerUntil;
             float a = Mathf.Clamp01((bannerUntil - now) / 0.5f);
-            banner.gameObject.SetActive(showBanner);
-            bannerSub.gameObject.SetActive(showBanner);
+            if (banner.gameObject.activeSelf != showBanner) { banner.gameObject.SetActive(showBanner); bannerSub.gameObject.SetActive(showBanner); }
             if (showBanner)
             {
                 banner.Color = new Color(UiColors.Gold.r, UiColors.Gold.g, UiColors.Gold.b, a);

@@ -19,7 +19,7 @@ MonoBehaviour:
   sceneName: W3-L36
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 5
-  parTime: 57
+  parTime: 64
   trapTags:
   - chaser
   - arrow
@@ -34,7 +34,7 @@ MonoBehaviour:
   - disappearing-floor
   - timed-spikes
   - hesitation
-  - decoy-crusher
+  - hanging-crusher
   - moving-platform
   - plank
   - fake-checkpoint
@@ -60,19 +60,29 @@ MonoBehaviour:
 
     @x>110.5; J
 
-    @x>142.6; S; @t1.3; R
+    @x>137.4; S; @landed; @t0.2
 
-    @x>151.5; S; @px>155.5; @px<155.0; R; @x>153.5; S
+    R; @x>138.1; J
 
-    @x>162.5; R; J
+    @x>148.6; S; @t1.3; R
 
-    @x>171.0; J
+    @x>157.5; S; @px>161.5; @px<161.0; R; @x>159.5; S
+
+    @x>168.5; R; J
+
+    @x>177.0; J
 
     @g; J
 
-    @x>183.6; J
+    @x>189.6; J
 
-    @x>194.9; J
+    @x>200.9; J
 
-    @x>220.6; J'
+    @x>221.4; S; @arrow5
+
+    J
+
+    @g; R
+
+    @x>238.6; J'
   designNotes: 'The finale: every lie and every truth in the game, two checkpoints, and one last runaway exit.'

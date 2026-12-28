@@ -19,17 +19,26 @@ MonoBehaviour:
   sceneName: W2-L20
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 3
-  parTime: 20
+  parTime: 23
   trapTags:
   - fake-exit
   - lava
   - decoy-floor
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
-    @x>18.0; J
+    @x>5.4; S; @arrow5
 
-    @x>24.8; J
+    J
 
-    @x>45.5; L'
+    @g; R
+
+    R
+
+    @x>30.0; J
+
+    @x>36.8; J
+
+    @x>57.5; L'
   designNotes: The cracked bridge over the lava holds. The exit on the gantry doesn't stay.

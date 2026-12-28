@@ -19,7 +19,7 @@ MonoBehaviour:
   sceneName: W3-L33
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 4
-  parTime: 22
+  parTime: 25
   trapTags:
   - disappearing-floor
   - hidden-spikes
@@ -29,16 +29,25 @@ MonoBehaviour:
   - fake-exit
   - trapdoor
   - decoy-spikes
+  - arrow
   checkpointCount: 1
   solutionRoute: 'R
 
-    @x>11.1; J
+    @x>5.4; S; @arrow5
 
-    @x>18.5; J
+    J
 
-    @x>25.4; J
+    @g; R
 
-    @x>41.1; J
+    R
 
-    @x>56.9; J'
+    @x>23.1; J
+
+    @x>30.5; J
+
+    @x>37.4; J
+
+    @x>53.1; J
+
+    @x>68.9; J'
   designNotes: One tripwire fires spikes and a crusher. The spikes after the flag sink. The exit runs past a trapdoor.

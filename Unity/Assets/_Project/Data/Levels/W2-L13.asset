@@ -19,12 +19,13 @@ MonoBehaviour:
   sceneName: W2-L13
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 2
-  parTime: 17
+  parTime: 21
   trapTags:
   - lava
   - decoy-floor
   - plank
   - decoy-spikes
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
@@ -36,5 +37,11 @@ MonoBehaviour:
 
     @g; J
 
-    @x>42.6; J'
+    @x>42.6; J
+
+    @x>63.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: A cracked bridge over lava that holds, a solid-looking plank that doesn't.

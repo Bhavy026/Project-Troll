@@ -285,6 +285,53 @@ public class UiTests : InputTestFixture
         Assert.IsNotNull(Top<MainMenuScreen>());
     }
 
+    // ---------------- gamepad ----------------
+
+    [UnityTest]
+    public IEnumerator AGamepadCanDriveTheMenusPauseAndPlay()
+    {
+        var pad = InputSystem.AddDevice<Gamepad>();
+        try
+        {
+            yield return LoadScene("Boot");
+            yield return Tap(pad.dpad.down);
+            yield return Tap(pad.buttonSouth);
+            Assert.IsNotNull(Top<LevelSelectScreen>(), "D-pad + A open level select.");
+            yield return Tap(pad.buttonEast);
+            Assert.IsNotNull(Top<MainMenuScreen>(), "B goes back.");
+            Assert.AreEqual("LEVEL SELECT", Top<MainMenuScreen>().Labels[Top<MainMenuScreen>().Selected], "The menu remembers where you were.");
+            yield return Tap(pad.dpad.up);
+            yield return Tap(pad.dpad.up);
+            Assert.AreEqual("QUIT", Top<MainMenuScreen>().Labels[Top<MainMenuScreen>().Selected], "Up from the top wraps to the bottom.");
+            yield return Tap(pad.dpad.down);
+            yield return Tap(pad.buttonSouth); // NEW GAME
+            yield return WaitForScene("W1-L01");
+
+            var player = Object.FindAnyObjectByType<PlayerController>();
+            yield return new WaitForSeconds(0.3f);
+            float x0 = player.transform.position.x;
+            Set(pad.leftStick, new Vector2(1f, 0f));
+            yield return new WaitForSeconds(0.3f);
+            Assert.Greater(player.transform.position.x, x0 + 1f, "Left stick runs.");
+            Set(pad.leftStick, Vector2.zero);
+            Press(pad.buttonSouth);
+            yield return new WaitForSeconds(0.1f);
+            Release(pad.buttonSouth);
+            CollectionAssert.Contains(AudioManager.Instance.RecentSfx, "jump", "A jumps.");
+
+            yield return Tap(pad.startButton);
+            Assert.IsNotNull(Top<PauseScreen>(), "Start pauses.");
+            yield return Tap(pad.startButton);
+            Assert.IsNull(GameUI.Instance.Top, "Start resumes.");
+            Press(pad.selectButton);
+            yield return null;
+            Release(pad.selectButton);
+            yield return new WaitForSeconds(0.2f);
+            Assert.Less(Mathf.Abs(player.transform.position.x - Object.FindAnyObjectByType<PlayerLife>().LevelStartPosition.x), 0.5f, "Select restarts the level.");
+        }
+        finally { InputSystem.RemoveDevice(pad); }
+    }
+
     // ---------------- platform ----------------
 
     private class BrokenStore : IPlatformServices

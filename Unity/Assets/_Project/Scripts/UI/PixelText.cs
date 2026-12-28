@@ -35,9 +35,14 @@ namespace ProjectTroll.UI
         {
             get
             {
-                float w = 0f;
-                foreach (var line in text.Split('\n')) w = Mathf.Max(w, PixelFont.Width(line, scale));
-                return w;
+                int longest = 0, run = 0;
+                foreach (char c in text)
+                {
+                    if (c == '\n') { longest = Mathf.Max(longest, run); run = 0; }
+                    else run++;
+                }
+                longest = Mathf.Max(longest, run);
+                return longest == 0 ? 0f : (longest * PixelFont.CellW - 1) * scale / PixelFont.PixelsPerUnit;
             }
         }
 
@@ -68,22 +73,27 @@ namespace ProjectTroll.UI
             dirty = false;
             int used = 0;
             float unit = scale / PixelFont.PixelsPerUnit;
-            string[] lines = text.Split('\n');
-            for (int li = 0; li < lines.Length; li++)
+            // Line by line without splitting the string (no garbage when text changes every frame).
+            int li = 0, start = 0;
+            while (start <= text.Length)
             {
-                string line = lines[li];
-                float w = PixelFont.Width(line, scale);
+                int end = text.IndexOf('\n', start);
+                if (end < 0) end = text.Length;
+                int len = end - start;
+                float w = len == 0 ? 0f : (len * PixelFont.CellW - 1) * scale / PixelFont.PixelsPerUnit;
                 float x0 = align == TextAlign.Left ? 0f : align == TextAlign.Center ? -w * 0.5f : -w;
                 x0 = Mathf.Round(x0 * PixelFont.PixelsPerUnit) / PixelFont.PixelsPerUnit; // stay on the pixel grid
                 float y = -li * PixelFont.LineHeight(scale);
-                for (int i = 0; i < line.Length; i++)
+                for (int i = 0; i < len; i++)
                 {
-                    var g = PixelFont.Glyph(line[i]);
+                    var g = PixelFont.Glyph(text[start + i]);
                     if (g == null) continue;
                     var p = new Vector3(x0 + i * PixelFont.CellW * unit, y - unit, 0f);
                     if (shadow) Place(used++, g, p + new Vector3(unit, -unit, 0f), new Color(shadowColor.r, shadowColor.g, shadowColor.b, shadowColor.a * color.a), sortingOrder - 1);
                     Place(used++, g, p, color, sortingOrder);
                 }
+                li++;
+                start = end + 1;
             }
             for (int i = used; i < pool.Count; i++) pool[i].enabled = false;
         }

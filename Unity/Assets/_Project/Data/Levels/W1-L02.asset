@@ -19,12 +19,13 @@ MonoBehaviour:
   sceneName: W1-L02
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 1
-  parTime: 16
+  parTime: 21
   trapTags:
   - spikes
   - decoy-spikes
   - trapdoor
   - plank
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
@@ -36,5 +37,11 @@ MonoBehaviour:
 
     @g; J
 
-    @x>51.6; J'
+    @x>51.6; J
+
+    @x>62.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: Real spikes, then spikes that sink as you walk up. Jump them and the plain floor where you land gives way.

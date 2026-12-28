@@ -20,7 +20,7 @@ namespace ProjectTroll.Gameplay
         {
             if (!isActiveAndEnabled) return;
             var life = other.GetComponentInParent<PlayerLife>();
-            if (life != null) life.Die();
+            if (life != null) life.Die(DeathCause.Of(this));
         }
     }
 }

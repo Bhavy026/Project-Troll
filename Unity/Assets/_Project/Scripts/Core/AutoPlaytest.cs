@@ -34,6 +34,9 @@ namespace ProjectTroll.Core
         private string sceneName;
         private string levels;
         private bool menus;
+        private string savePhase;
+        private bool perf;
+        private bool sentEmpty;
         private readonly HashSet<Key> routeKeys = new HashSet<Key>();
         private readonly StringBuilder log = new StringBuilder();
         private PlayerController player;
@@ -55,10 +58,15 @@ namespace ProjectTroll.Core
             t.sceneName = Arg(args, "-autoplaytest-scene");
             t.levels = Arg(args, "-autoplaytest-levels");
             t.menus = Array.IndexOf(args, "-autoplaytest-menus") >= 0;
-            if (t.sceneName == null && t.levels == null && !t.menus) t.sceneName = "Bootstrap";
+            t.savePhase = Arg(args, "-autoplaytest-save");
+            t.perf = Array.IndexOf(args, "-autoplaytest-perf") >= 0;
+            if (t.sceneName == null && t.levels == null && !t.menus && t.savePhase == null) t.sceneName = "Bootstrap";
             Directory.CreateDirectory(t.outDir);
-            SaveSystem.FilePath = Path.Combine(t.outDir, "autoplay_save.json"); // never touch the real save
-            SaveSystem.DeleteAll();
+            if (t.savePhase == null || Arg(args, "-savefile") == null)
+            {
+                SaveSystem.FilePath = Path.Combine(t.outDir, "autoplay_save.json"); // never touch the real save
+                SaveSystem.DeleteAll();
+            }
             GameProgress.Reload();
         }
 
@@ -72,7 +80,9 @@ namespace ProjectTroll.Core
         {
             if (Time.frameCount > 5) maxDelta = Mathf.Max(maxDelta, Time.unscaledDeltaTime);
             // Re-send held keys every frame so the state persists.
-            if (keyboard != null) InputSystem.QueueStateEvent(keyboard, new KeyboardState(held));
+            // (Once nothing is held and that state has been sent, stop sending: keeps perf measurements clean.)
+            if (keyboard != null && (held.Length > 0 || !sentEmpty)) InputSystem.QueueStateEvent(keyboard, new KeyboardState(held));
+            sentEmpty = held.Length == 0;
         }
 
         private float X => player.transform.position.x;
@@ -84,13 +94,19 @@ namespace ProjectTroll.Core
             // The compositor throttles vsync for windows that aren't visible (to ~1 fps), which
             // would make scripted timing meaningless. Disable vsync and cap at 60 for the test run.
             QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = 60;
+            Application.targetFrameRate = perf ? -1 : 60; // perf: uncapped, to measure headroom
             Application.runInBackground = true;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             keyboard = InputSystem.AddDevice<Keyboard>("AutoplayKeyboard");
             keyboard.MakeCurrent();
             LevelExit.Reached += _ => exitReached = true;
 
+            if (savePhase != null)
+            {
+                yield return SaveScenario(savePhase);
+                Finish();
+                yield break;
+            }
             if (menus)
             {
                 yield return MenusScenario();
@@ -255,6 +271,18 @@ namespace ProjectTroll.Core
                 player = FindAnyObjectByType<PlayerController>();
                 life = player.GetComponent<PlayerLife>();
                 yield return Shot($"{def.levelId}_a_start");
+                if (perf)
+                {
+                    // The game on its own (no route runner): 2 s standing at the start, HUD and traps running.
+                    long idleBytes = 0; int idleFrames = 0;
+                    using (var idleRec = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory, "GC Allocated In Frame"))
+                    {
+                        float until = Time.time + 2f;
+                        while (Time.time < until) { yield return null; idleFrames++; if (idleRec.Valid) idleBytes += idleRec.LastValue; }
+                    }
+                    Write($"PERF-IDLE {def.levelId} gcBytesPerFrame={idleBytes / Mathf.Max(1, idleFrames)}");
+                    LevelRunner.Current?.Restart();
+                }
 
                 routeKeys.Clear();
                 held = Array.Empty<Key>();
@@ -264,7 +292,11 @@ namespace ProjectTroll.Core
                     held = new List<Key>(routeKeys).ToArray();
                 });
                 float start = Time.time;
-                bool midShot = false;
+                bool midShot = perf; // no screenshots while measuring
+                var frameMs = new List<float>(4096);
+                long gcBytes = 0;
+                int gc0 = GC.CollectionCount(0);
+                using var gcRec = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory, "GC Allocated In Frame");
                 while (route.Tick() == RouteRunner.Status.Running)
                 {
                     if (!midShot && Time.time - start > def.parTime * 0.45f)
@@ -273,6 +305,17 @@ namespace ProjectTroll.Core
                         yield return Shot($"{def.levelId}_b_mid");
                     }
                     else yield return null;
+                    frameMs.Add(Time.unscaledDeltaTime * 1000f);
+                    if (gcRec.Valid) gcBytes += gcRec.LastValue;
+                }
+                if (perf && frameMs.Count > 10)
+                {
+                    var sorted = new List<float>(frameMs); sorted.Sort();
+                    float avg = 0f; foreach (var f in frameMs) avg += f; avg /= frameMs.Count;
+                    float p99 = sorted[(int)(sorted.Count * 0.99f)];
+                    Write($"PERF {def.levelId} frames={frameMs.Count} avgMs={avg:F2} fps={1000f / avg:F0} p99Ms={p99:F2} maxMs={sorted[sorted.Count - 1]:F2} " +
+                          $"gcBytesPerFrame={(gcRec.Valid ? (gcBytes / frameMs.Count).ToString() : "n/a")} gcCollections={GC.CollectionCount(0) - gc0} " +
+                          $"monoMB={UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() / 1048576f:F1} totalMB={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() / 1048576f:F0}");
                 }
                 held = Array.Empty<Key>();
                 yield return new WaitForSeconds(0.25f);
@@ -307,6 +350,146 @@ namespace ProjectTroll.Core
         {
             float end = Time.time + timeout;
             while (!condition() && Time.time < end) yield return null;
+        }
+
+        // ---------------- Save across restarts (M8) ----------------
+        // Run by Tools/QA/save_tests.sh: separate launches with the same -savefile, damaging files in between.
+
+        private IEnumerator SaveScenario(string phase)
+        {
+            var data = GameProgress.Data; // loads from disk now
+            Write($"INFO save={SaveSystem.FilePath} source={SaveSystem.LastLoadSource} completed={GameProgress.CompletedCount} music={data.settings.musicVolume:F2} achievements={string.Join(",", data.achievements)}");
+            var cat = GameProgress.Catalog;
+            switch (phase)
+            {
+                case "write":
+                    Check("first launch starts fresh", SaveSystem.LastLoadSource == SaveSystem.Source.Fresh, SaveSystem.LastLoadSource.ToString());
+                    yield return PlayRoute(cat.levels[0]); // a real completion through the game
+                    GameProgress.RecordCompletion(cat.levels[1], 21.5f, 3);
+                    data.settings.musicVolume = 0.3f;
+                    data.settings.screenShake = false;
+                    GameProgress.RecordCompletion(cat.levels[2], 30.25f, 7); // saves
+                    Check("save file written", File.Exists(SaveSystem.FilePath), SaveSystem.FilePath);
+                    Check("backup written", File.Exists(SaveSystem.BackupPath), SaveSystem.BackupPath);
+                    break;
+                case "read":
+                    Check("loaded the main save", SaveSystem.LastLoadSource == SaveSystem.Source.Main, SaveSystem.LastLoadSource.ToString());
+                    Check("3 levels still completed", GameProgress.CompletedCount == 3, GameProgress.CompletedCount.ToString());
+                    var r3 = data.Find(cat.levels[2].levelId);
+                    Check("best time and deaths kept", r3 != null && Mathf.Abs(r3.bestTime - 30.25f) < 1e-3f && r3.fewestDeaths == 7,
+                        r3 == null ? "missing" : $"{r3.bestTime} / {r3.fewestDeaths}");
+                    Check("settings kept", Mathf.Abs(data.settings.musicVolume - 0.3f) < 1e-3f && !data.settings.screenShake,
+                        $"music={data.settings.musicVolume} shake={data.settings.screenShake}");
+                    Check("achievements kept", data.achievements.Contains(Platform.Achievements.FirstClear), string.Join(",", data.achievements));
+                    yield return MenuAfterBoot("CONTINUE");
+                    break;
+                case "backup":
+                    Check("damaged save: loaded the backup", SaveSystem.LastLoadSource == SaveSystem.Source.Backup, SaveSystem.LastLoadSource.ToString());
+                    Check("backup has the earlier progress", GameProgress.CompletedCount >= 2, GameProgress.CompletedCount.ToString());
+                    yield return MenuAfterBoot("CONTINUE");
+                    GameProgress.Save();
+                    Check("save repaired", SaveSystem.TryReadForQa(SaveSystem.FilePath), SaveSystem.TryReadForQa(SaveSystem.FilePath) ? "main file readable again" : "main file still unreadable");
+                    int kept1 = Directory.GetFiles(Path.GetDirectoryName(SaveSystem.FilePath), "save.json.damaged-*").Length;
+                    Check("damaged file kept for recovery", kept1 > 0, $"{kept1} damaged copy kept");
+                    break;
+                case "fresh":
+                    int kept2 = Directory.GetFiles(Path.GetDirectoryName(SaveSystem.FilePath), "save.json*.damaged-*").Length;
+                    Check("damaged files kept", kept2 >= 2, $"{kept2} damaged copies kept");
+                    Check("both damaged: starts fresh", SaveSystem.LastLoadSource == SaveSystem.Source.Fresh && GameProgress.CompletedCount == 0,
+                        $"{SaveSystem.LastLoadSource} completed={GameProgress.CompletedCount}");
+                    yield return MenuAfterBoot("NEW GAME");
+                    break;
+                case "readonly":
+                    yield return PlayRoute(cat.levels[0]);
+                    Check("can't save into a read-only folder, but the game carries on", GameProgress.IsCompleted(cat.levels[0]), "completion kept in memory");
+                    Check("the player is told saving failed", GameProgress.SaveError != null, GameProgress.SaveError ?? "no error recorded");
+                    yield return MenuAfterBoot("CONTINUE");
+                    break;
+                case "troll":
+                {
+                    // Run straight at W1-L05's hanging crusher, then into the low arrow: screenshots of both deaths.
+                    var def = Array.Find(cat.levels, l => l.levelId == "W1-L05");
+                    SceneManager.LoadScene(def.sceneName);
+                    yield return null;
+                    yield return new WaitForSeconds(0.6f);
+                    var pc = FindAnyObjectByType<PlayerController>();
+                    var pl = pc.GetComponent<PlayerLife>();
+                    var hang = Array.Find(FindObjectsByType<Traps.FallingCeiling>(), f => f.AimsAtPlayer);
+                    pc.transform.position = new Vector3(hang.StartPosition.x - 6f, 3.7f, 0f);
+                    yield return new WaitForSeconds(0.4f);
+                    held = new[] { Key.D };
+                    while (!hang.IsFalling && !pl.IsDead) yield return null;
+                    yield return new WaitForSeconds(0.12f);
+                    yield return UiShot("troll_a_crusher_falling");
+                    while (!pl.IsDead) yield return null;
+                    held = Array.Empty<Key>();
+                    Check("running under the hanging crusher is fatal", pl.LastDeathCause == "crusher", pl.LastDeathCause);
+                    yield return new WaitForSeconds(0.25f);
+                    yield return UiShot("troll_b_crusher_death");
+                    Check("a crusher line is shown", GameUI.Instance.DeathTauntText.Length > 0, GameUI.Instance.DeathTauntText);
+                    yield return new WaitForSeconds(1.5f);
+                    var arrow = Array.Find(FindObjectsByType<Traps.Arrow>(), a => a.transform.position.y < 4.2f);
+                    pc.transform.position = new Vector3(arrow.transform.position.x - 3f, 3.7f, 0f);
+                    yield return new WaitForSeconds(0.5f);
+                    held = new[] { Key.D };
+                    yield return new WaitForSeconds(0.35f);
+                    held = Array.Empty<Key>();
+                    while (!arrow.IsFlying) yield return null;
+                    yield return new WaitForSeconds(0.35f);
+                    yield return UiShot("troll_c_arrow");
+                    while (!pl.IsDead && arrow.IsFlying) yield return null;
+                    Check("the low arrow hits a player who doesn't jump", pl.IsDead && pl.LastDeathCause == "arrow", pl.LastDeathCause);
+                    yield return new WaitForSeconds(0.25f);
+                    yield return UiShot("troll_d_arrow_death");
+                    Check("an arrow line is shown", GameUI.Instance.DeathTauntText.Length > 0, GameUI.Instance.DeathTauntText);
+                    break;
+                }
+                case "display":
+                    data.settings.fullscreen = true;
+                    GameSettings.Apply(true);
+                    yield return new WaitForSecondsRealtime(1.5f);
+                    Check("fullscreen setting goes fullscreen", Screen.fullScreen, $"{Screen.fullScreenMode} {Screen.width}x{Screen.height}");
+                    yield return UiShot("display_fullscreen");
+                    data.settings.fullscreen = false;
+                    GameSettings.Apply(true);
+                    yield return new WaitForSecondsRealtime(1.5f);
+                    Check("windowed setting goes back to a window", !Screen.fullScreen, $"{Screen.fullScreenMode} {Screen.width}x{Screen.height}");
+                    yield return UiShot("display_windowed");
+                    break;
+                default:
+                    Check("known save phase", false, phase);
+                    break;
+            }
+        }
+
+        private IEnumerator PlayRoute(Levels.LevelDefinition def)
+        {
+            SceneManager.LoadScene(def.sceneName);
+            yield return null;
+            yield return new WaitForSeconds(0.4f);
+            player = FindAnyObjectByType<PlayerController>();
+            life = player.GetComponent<PlayerLife>();
+            routeKeys.Clear();
+            var route = new RouteRunner(def.solutionRoute, player, (key, down) =>
+            {
+                if (down) routeKeys.Add(key); else routeKeys.Remove(key);
+                held = new List<Key>(routeKeys).ToArray();
+            });
+            while (route.Tick() == RouteRunner.Status.Running) yield return null;
+            held = Array.Empty<Key>();
+            Check($"{def.levelId} played to the exit", route.State == RouteRunner.Status.Succeeded, route.Message);
+            yield return new WaitForSeconds(0.3f);
+        }
+
+        private IEnumerator MenuAfterBoot(string firstItem)
+        {
+            SceneManager.LoadScene("Boot");
+            yield return new WaitForSecondsRealtime(0.5f);
+            Audio.AudioManager.Ensure();
+            GameUI.Ensure().ShowMainMenu();
+            yield return null;
+            var menu = GameUI.Instance.Top as MainMenuScreen;
+            Check($"main menu offers {firstItem}", menu != null && menu.Labels[0] == firstItem, menu == null ? "no menu" : menu.Labels[0]);
         }
 
         // ---------------- Menus tour (M7) ----------------
@@ -407,6 +590,8 @@ namespace ProjectTroll.Core
 
         private void Finish()
         {
+            Write($"INFO system os=\"{SystemInfo.operatingSystem}\" cpu=\"{SystemInfo.processorType}\" cores={SystemInfo.processorCount} ram={SystemInfo.systemMemorySize}MB " +
+                  $"gpu=\"{SystemInfo.graphicsDeviceName}\" api={SystemInfo.graphicsDeviceType} vram={SystemInfo.graphicsMemorySize}MB screen={Screen.width}x{Screen.height}");
             Write($"INFO frames={Time.frameCount} avgFps={Time.frameCount / Time.realtimeSinceStartup:F1} maxDelta={maxDelta:F3}s");
             Write(failures == 0 ? "RESULT: ALL CHECKS PASSED" : $"RESULT: {failures} CHECK(S) FAILED");
             File.WriteAllText(Path.Combine(outDir, "autoplaytest.log"), log.ToString());

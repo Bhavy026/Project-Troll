@@ -6,5 +6,5 @@ M4 Trap framework,Weeks 8-10,Trap lifecycle; triggers; reset; five traps,Reusabl
 M5 Art and worlds,Weeks 11-14,Character; tilesets; trap art; UI direction,Consistent art kit for three worlds,Done
 M6 Level production,Weeks 15-18,36 levels; progression; checkpoints,All levels playable and validated,Done - 36 levels validated by tests and real-time replay; blind playtests pending
 M7 UI/audio/platform,Weeks 19-20,Menus; settings; audio; optional Steam features,Complete game loop works offline,"Done offline - menus, settings, audio, achievements, platform interface; Steam not integrated"
-M8 QA,Weeks 21-22,Platform testing; gameplay QA; performance report,No release-blocking bugs,Not started
+M8 QA,Weeks 21-22,Platform testing; gameplay QA; performance report,No release-blocking bugs,Done for Linux - see docs/QA/M8_QA_Report.md; Windows QA and blind playtests open
 M9 Release preparation,Weeks 23-24,Store page; builds; trailer; Steam review,Release requirements met,Not started

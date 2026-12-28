@@ -19,7 +19,7 @@ MonoBehaviour:
   sceneName: W2-L23
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 4
-  parTime: 32
+  parTime: 39
   trapTags:
   - sky-drop
   - lava
@@ -31,6 +31,7 @@ MonoBehaviour:
   - plank
   - hesitation
   - trapdoor
+  - arrow
   checkpointCount: 2
   solutionRoute: 'R
 
@@ -50,7 +51,17 @@ MonoBehaviour:
 
     @x>73.6; S; @t1.3; R
 
-    @x>92.1; J
+    @x>89.4; S; @landed; @t0.2
 
-    @x>101.9; J'
+    R; @x>90.1; J
+
+    @x>98.1; J
+
+    @x>107.9; J
+
+    @x>118.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: A long gauntlet through the foundry with two checkpoints.

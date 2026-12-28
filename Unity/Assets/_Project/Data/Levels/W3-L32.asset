@@ -19,25 +19,38 @@ MonoBehaviour:
   sceneName: W3-L32
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 4
-  parTime: 30
+  parTime: 33
   trapTags:
   - timed-spikes
   - hidden-spikes
   - falling-ceiling
-  - decoy-crusher
-  - hesitation
+  - hanging-crusher
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
-    @x>8.6; S; @safe1.0; R
+    @x>5.4; S; @arrow5
 
-    @x>13.9; S; @safe1.0; R
+    J
 
-    @x>19.9; S; @safe1.0; R
+    @g; R
 
-    @x>30.5; J
+    R
 
-    @x>40.0; S; @t0.8
+    @x>20.6; S; @safe1.0; R
 
-    R; @x>40.6; J'
-  designNotes: 'A cramped corridor of rising spikes, then two crushers: one real, one a bluff with a falling ceiling.'
+    @x>25.9; S; @safe1.0; R
+
+    @x>31.9; S; @safe1.0; R
+
+    @x>42.5; J
+
+    @x>52.0; S; @t0.8
+
+    R; @x>52.6; J
+
+
+    @x>61.4; S; @landed; @t0.2
+
+    R; @x>62.1; J'
+  designNotes: 'A cramped corridor of rising spikes, then two crushers: one on a tripwire, one that drops where you''re heading.'

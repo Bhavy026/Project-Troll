@@ -19,11 +19,12 @@ MonoBehaviour:
   sceneName: W1-L03
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 1
-  parTime: 14
+  parTime: 18
   trapTags:
   - hidden-spikes
   - decoy-spikes
   - trapdoor
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
@@ -31,5 +32,11 @@ MonoBehaviour:
 
     @x>30.6; J
 
-    @x>40.5; J'
+    @x>40.5; J
+
+    @x>50.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: Hidden spikes punish walking; decoy spikes punish jumping. Learn which is which.

@@ -1,4 +1,5 @@
 using ProjectTroll.Audio;
+using ProjectTroll.Gameplay;
 using UnityEngine;
 
 namespace ProjectTroll.Traps
@@ -29,6 +30,7 @@ namespace ProjectTroll.Traps
         {
             SetSolid(false);
             GameAudio.PlayVaried("crumble", 0.8f);
+            DeathCause.LastFloorDropTime = Time.time;
         }
         protected override void OnDeactivated() => SetSolid(true);
 

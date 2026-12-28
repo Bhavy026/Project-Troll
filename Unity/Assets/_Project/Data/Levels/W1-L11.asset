@@ -19,7 +19,7 @@ MonoBehaviour:
   sceneName: W1-L11
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 3
-  parTime: 29
+  parTime: 33
   trapTags:
   - chaser
   - spikes
@@ -29,6 +29,7 @@ MonoBehaviour:
   - moving-platform
   - hidden-spikes
   - decoy-spikes
+  - arrow
   checkpointCount: 1
   solutionRoute: 'R
 
@@ -48,5 +49,11 @@ MonoBehaviour:
 
     @x>82.6; @t0.3; R
 
-    @x>87.5; J'
+    @x>87.5; J
+
+    @x>107.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: Everything so far in one run, with a real checkpoint before the platform.

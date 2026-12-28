@@ -19,7 +19,7 @@ MonoBehaviour:
   sceneName: W3-L31
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 5
-  parTime: 42
+  parTime: 49
   trapTags:
   - chaser
   - arrow
@@ -30,7 +30,7 @@ MonoBehaviour:
   - timed-spikes
   - disappearing-floor
   - hesitation
-  - decoy-crusher
+  - hanging-crusher
   - decoy-spikes
   - plank
   - hidden-spikes
@@ -59,11 +59,21 @@ MonoBehaviour:
 
     @x>99.6; J
 
-    @x>130.0; J
+    @x>116.4; S; @landed; @t0.2
+
+    R; @x>117.1; J
+
+    @x>136.0; J
 
     @g; J
 
-    @x>145.6; S; @t1.3; R
+    @x>151.6; S; @t1.3; R
 
-    @x>154.6; J'
+    @x>160.6; J
+
+    @x>172.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: Every trick in the castle in one run, with two checkpoints.

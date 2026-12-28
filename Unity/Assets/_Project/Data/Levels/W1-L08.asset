@@ -19,7 +19,7 @@ MonoBehaviour:
   sceneName: W1-L08
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 2
-  parTime: 20
+  parTime: 24
   trapTags:
   - arrow
   - spikes
@@ -37,5 +37,11 @@ MonoBehaviour:
 
     @x>38.0; S; @t0.9
 
-    R; @x>38.6; J'
+    R; @x>38.6; J
+
+    @x>70.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: Hop, hop, hop, wait for the crusher... then don't jump the last spikes.

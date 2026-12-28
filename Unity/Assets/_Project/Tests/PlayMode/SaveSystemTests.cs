@@ -95,6 +95,37 @@ public class SaveSystemTests
     }
 
     [Test]
+    public void DamagedSavesAreKeptBeforeAnythingOverwritesThem()
+    {
+        UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(SaveSystem.FilePath, "{ \"levels\": [ { \"levelId\": \"W1-");
+        File.WriteAllText(SaveSystem.BackupPath, "not json");
+        SaveSystem.Load();
+        SaveSystem.Save(new SaveData());
+        var copies = Directory.GetFiles(dir, "save.json*.damaged-*");
+        Assert.AreEqual(2, copies.Length, "Both damaged files are copied aside.");
+        Assert.IsTrue(System.Array.Exists(copies, c => File.ReadAllText(c).Contains("W1-")), "The damaged main file's text is preserved.");
+    }
+
+    [Test]
+    public void AFailedSaveIsReportedNotThrown()
+    {
+        UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, "blocker"), "a file where a folder should be");
+        SaveSystem.FilePath = Path.Combine(dir, "blocker", "save.json");
+        ProjectTroll.Progression.GameProgress.Reload();
+        Assert.DoesNotThrow(() => ProjectTroll.Progression.GameProgress.Save());
+        Assert.IsNotNull(ProjectTroll.Progression.GameProgress.SaveError, "The UI can tell the player.");
+        SaveSystem.FilePath = Path.Combine(dir, "save.json");
+        ProjectTroll.Progression.GameProgress.Reload();
+        ProjectTroll.Progression.GameProgress.Save();
+        Assert.IsNull(ProjectTroll.Progression.GameProgress.SaveError, "Cleared once saving works again.");
+        ProjectTroll.Progression.GameProgress.Reload();
+    }
+
+    [Test]
     public void ImpossibleValuesAreRepairedOnLoad()
     {
         Directory.CreateDirectory(dir);

@@ -19,28 +19,44 @@ MonoBehaviour:
   sceneName: W3-L26
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 4
-  parTime: 30
+  parTime: 33
   trapTags:
   - falling-ceiling
   - spikes
-  - decoy-crusher
-  - hesitation
+  - hanging-crusher
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
-    @x>12.0; S; @t0.8
+    @x>5.4; S; @arrow5
 
-    R; @x>12.6; J
+    J
 
-    @x>19.0; S; @t0.8
+    @g; R
 
-    R; @x>19.6; J
+    R
 
-    @x>33.0; S; @t0.8
+    @x>24.0; S; @t0.8
 
-    R; @x>33.6; J
+    R; @x>24.6; J
 
-    @x>50.6; J
+    @x>31.0; S; @t0.8
 
-    @x>57.1; J'
-  designNotes: Five crushers down a long hall; two are fakes, and waiting under their plain ceiling is fatal.
+    R; @x>31.6; J
+
+    @x>38.4; S; @landed; @t0.2
+
+    R; @x>39.1; J
+
+    @x>45.0; S; @t0.8
+
+    R; @x>45.6; J
+
+    @x>52.4; S; @landed; @t0.2
+
+    R; @x>53.1; J
+
+    @x>62.6; J
+
+    @x>69.1; J'
+  designNotes: Five crushers down a long hall. Three wait for the tripwire; two need none and drop right where you're heading.

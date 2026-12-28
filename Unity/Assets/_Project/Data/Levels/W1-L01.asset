@@ -19,11 +19,12 @@ MonoBehaviour:
   sceneName: W1-L01
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 1
-  parTime: 14
+  parTime: 18
   trapTags:
   - movement
   - decoy-floor
   - trapdoor
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
@@ -31,5 +32,11 @@ MonoBehaviour:
 
     @x>26.1; J
 
-    @x>37.9; J'
+    @x>37.9; J
+
+    @x>48.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: The cracked bridge looks like it will collapse. It won't. The solid ground at the end is the one to fear.

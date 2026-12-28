@@ -19,12 +19,13 @@ MonoBehaviour:
   sceneName: W1-L07
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 2
-  parTime: 18
+  parTime: 22
   trapTags:
   - checkpoint
   - fake-checkpoint
   - hidden-spikes
   - disappearing-floor
+  - arrow
   checkpointCount: 1
   solutionRoute: 'R
 
@@ -38,5 +39,11 @@ MonoBehaviour:
 
     @x>51.1; J
 
-    @x>61.1; J'
+    @x>61.1; J
+
+    @x>71.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: The first flag is bait. The real checkpoint comes later and looks exactly the same.

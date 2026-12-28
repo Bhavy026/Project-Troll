@@ -198,18 +198,14 @@ namespace ProjectTroll.Tools
                 child.AddComponent<Hazard>();
                 root.AddComponent<RetractingSpikes>().Configure(child.transform);
             }
-            foreach (var run in g.Runs('u')) // crusher that never falls
+            foreach (var run in g.Runs('u')) // hanging crusher: no tripwire, it drops where you're heading
             {
-                int w = run.x1 + 1 - run.x0;
-                var go = new GameObject("Decoy Crusher (never falls)");
-                go.transform.SetParent(level);
-                go.transform.position = new Vector3(run.x0 + w * 0.5f, run.y + 0.5f, 0f);
-                var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = LevelArt.Sprite("Traps/crusher.png");
-                sr.drawMode = SpriteDrawMode.Tiled;
-                sr.size = new Vector2(w, 1f);
-                sr.sortingOrder = LevelArt.SortTraps;
-                go.AddComponent<BoxCollider2D>().size = new Vector2(w, 1f);
+                var crusher = (FallingCeiling)Ceiling(traps, run);
+                crusher.gameObject.name = "T22 Hanging Crusher (aims at you)";
+                crusher.ConfigureAim(true, 0.12f);
+                var hb = crusher.GetComponent<BoxCollider2D>(); // a hair off the roof it hangs from
+                hb.size = new Vector2(hb.size.x - 0.04f, 0.9f);
+                hb.offset = new Vector2(0f, -0.05f);
             }
             foreach (var rect in g.Rects('T')) // trapdoor drawn with real ground tiles: no tell at all
             {

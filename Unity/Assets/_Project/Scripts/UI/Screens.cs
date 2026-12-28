@@ -49,6 +49,8 @@ namespace ProjectTroll.UI
             BuildList(9.5f);
 
             Text($"{done}/{GameProgress.Catalog?.Count ?? 0} LEVELS   {GameProgress.Data.totalDeaths} DEATHS", 0f, -5.2f, UiColors.Dim);
+            if (GameProgress.SaveError != null)
+                Text("CAN'T SAVE PROGRESS: CHECK DISK SPACE AND FOLDER PERMISSIONS", 0f, 0.45f, UiColors.Bad);
         }
 
         private void Continue()

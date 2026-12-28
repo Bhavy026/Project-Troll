@@ -8,6 +8,7 @@ using ProjectTroll.Player;
 using ProjectTroll.Progression;
 using ProjectTroll.Save;
 using ProjectTroll.Traps;
+using ProjectTroll.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -201,13 +202,20 @@ public class ProgressionTests : InputTestFixture
         yield return new WaitForSeconds(1.5f);
         Assert.AreEqual(1, LevelRunner.Current.Deaths, "Standing still under it is fatal.");
 
-        // The fake crusher never moves and never hurts.
-        var fake = GameObject.Find("Decoy Crusher (never falls)");
-        Vector3 at = fake.transform.position;
+        // The hanging crusher stays put while you stand back, and drops on you when you're under it.
+        yield return new WaitUntil(() => !life.IsDead);
+        yield return new WaitForSeconds(0.2f);
+        var hanging = Object.FindObjectsByType<FallingCeiling>().First(f => f.AimsAtPlayer);
+        Vector2 at = hanging.StartPosition;
+        Teleport(player, new Vector2(at.x - 2.6f, 3.7f));
+        yield return new WaitForSeconds(1f);
+        Assert.AreEqual(TrapState.Dormant, hanging.State, "Standing back, it waits.");
         Teleport(player, new Vector2(at.x, 3.7f));
-        yield return new WaitForSeconds(2f);
-        Assert.AreEqual(at, fake.transform.position);
-        Assert.AreEqual(1, LevelRunner.Current.Deaths);
+        yield return new WaitForSeconds(1f);
+        Assert.AreEqual(2, LevelRunner.Current.Deaths, "Under it, it drops on you.");
+        yield return new WaitForSeconds(0.6f);
+        Assert.AreEqual(TrapState.Dormant, hanging.State, "Back up after the respawn.");
+        Assert.Less(Vector2.Distance(at, hanging.transform.position), 0.01f);
 
         // The invisible block appears when bumped from below.
         var block = Object.FindAnyObjectByType<HiddenBlock>();
@@ -274,7 +282,7 @@ public class ProgressionTests : InputTestFixture
         yield return Load("W1-L08");
         var player = Object.FindAnyObjectByType<PlayerController>();
         var life = player.GetComponent<PlayerLife>();
-        var arrow = Object.FindAnyObjectByType<Arrow>();
+        var arrow = Object.FindObjectsByType<Arrow>().First(a => a.transform.position.y > 4.2f);
         Vector2 stand = new Vector2(arrow.transform.position.x, 3.7f);
         Teleport(player, stand);
         yield return new WaitForSeconds(0.3f);
@@ -296,6 +304,53 @@ public class ProgressionTests : InputTestFixture
             t += Time.fixedDeltaTime;
         }
         Assert.AreEqual(1, LevelRunner.Current.Deaths, "Hits a player in the air.");
+    }
+
+    [UnityTest]
+    public IEnumerator LowArrowHitsAPlayerOnTheGroundAndMissesAJumper()
+    {
+        yield return Load("W1-L01");
+        var player = Object.FindAnyObjectByType<PlayerController>();
+        var life = player.GetComponent<PlayerLife>();
+        var arrow = Object.FindObjectsByType<Arrow>().First(a => a.transform.position.y < 4.2f);
+        Vector2 stand = new Vector2(arrow.transform.position.x, 3.7f);
+        Teleport(player, stand);
+        yield return new WaitForSeconds(0.3f);
+        arrow.Fire(life);
+        yield return new WaitForSeconds(2f);
+        Assert.AreEqual(1, LevelRunner.Current.Deaths, "Hits a player who stays on the ground.");
+        Assert.AreEqual(DeathCause.Arrow, life.LastDeathCause);
+        Assert.IsNotEmpty(GameUI.Instance.DeathTauntText, "A line about the death is shown.");
+
+        yield return new WaitForSeconds(0.8f);
+        arrow.ResetTrap();
+        Teleport(player, stand);
+        yield return new WaitForSeconds(0.2f);
+        arrow.Fire(life);
+        float t = 0f;
+        while (t < 2f)
+        {
+            Teleport(player, stand + Vector2.up * 1.6f); // held in the air as if mid-jump
+            yield return new WaitForFixedUpdate();
+            t += Time.fixedDeltaTime;
+        }
+        Assert.AreEqual(1, LevelRunner.Current.Deaths, "Passes under a jumping player.");
+    }
+
+    [Test]
+    public void DeathLinesFollowTheCauseStreaksAndMilestones()
+    {
+        DeathQuotes.ResetForTests();
+        Assert.AreEqual("FIRST OF MANY.", DeathQuotes.Pick(DeathCause.Spikes, 1, 1));
+        string a = DeathQuotes.Pick(DeathCause.Lava, 2, 2);
+        StringAssert.Contains(" ", a);
+        string b = DeathQuotes.Pick(DeathCause.Lava, 3, 3);
+        Assert.AreNotEqual(a, b, "Never the same line twice in a row.");
+        string streak = DeathQuotes.Pick(DeathCause.Lava, 4, 4); // third lava death in a row
+        Assert.IsTrue(streak.Contains("SAME") || streak.Contains("ELSE") || streak.Contains("CHANGE") || streak.Contains("LOVE") || streak.Contains("INSANITY"), streak);
+        Assert.AreEqual("100 DEATHS! A WHOLE CENTURY.", DeathQuotes.Pick(DeathCause.Arrow, 5, 100));
+        Assert.AreEqual("10 HERE. IT'S EASY. (IT'S NOT.)", DeathQuotes.Pick(DeathCause.Arrow, 10, 101));
+        DeathQuotes.ResetForTests();
     }
 
     [UnityTest]

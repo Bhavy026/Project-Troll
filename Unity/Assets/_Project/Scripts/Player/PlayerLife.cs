@@ -21,6 +21,8 @@ namespace ProjectTroll.Player
 
         public bool IsDead { get; private set; }
         public int DeathCount { get; private set; }
+        /// <summary>What killed the player last (see Gameplay.DeathCause).</summary>
+        public string LastDeathCause { get; private set; } = "";
         public Vector2 SpawnPosition { get; private set; }
         /// <summary>The level's own spawn point (checkpoints change SpawnPosition, not this).</summary>
         public Vector2 LevelStartPosition { get; private set; }
@@ -51,14 +53,15 @@ namespace ProjectTroll.Player
 
         private void Update()
         {
-            if (!IsDead && transform.position.y < killBelowY) Die();
+            if (!IsDead && transform.position.y < killBelowY) Die(Gameplay.DeathCause.FallOrFloor());
         }
 
         public void SetSpawn(Vector2 position) => SpawnPosition = position;
 
-        public void Die()
+        public void Die(string cause = "other")
         {
             if (IsDead) return;
+            LastDeathCause = cause ?? "other";
             IsDead = true;
             DeathCount++;
             controller.SetControlsEnabled(false);

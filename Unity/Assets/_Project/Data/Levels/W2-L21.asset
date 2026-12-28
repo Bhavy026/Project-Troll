@@ -19,7 +19,7 @@ MonoBehaviour:
   sceneName: W2-L21
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 3
-  parTime: 32
+  parTime: 39
   trapTags:
   - chaser
   - trapdoor
@@ -27,8 +27,9 @@ MonoBehaviour:
   - checkpoint
   - lava
   - hesitation
-  - decoy-crusher
+  - hanging-crusher
   - moving-platform
+  - arrow
   checkpointCount: 1
   solutionRoute: 'R
 
@@ -46,7 +47,17 @@ MonoBehaviour:
 
     @x>74.9; J
 
-    @x>91.5; S; @px>95.5; @px<95.0; R; @x>93.5; S
+    @x>89.4; S; @landed; @t0.2
 
-    @x>100.5; R; J'
+    R; @x>90.1; J
+
+    @x>97.5; S; @px>101.5; @px<101.0; R; @x>99.5; S
+
+    @x>106.5; R; J
+
+    @x>118.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: Trapdoors, a press, a fake press and a shuttle over lava.

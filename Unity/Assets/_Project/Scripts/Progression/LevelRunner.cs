@@ -100,7 +100,7 @@ namespace ProjectTroll.Progression
             Deaths++;
             GameProgress.RecordDeath(level);
             GameAudio.Play("death");
-            if (GameUI.Instance != null) GameUI.Instance.OnDeath(Deaths);
+            if (GameUI.Instance != null) GameUI.Instance.OnDeath(Deaths, life != null ? life.LastDeathCause : "other", GameProgress.Data.totalDeaths);
         }
 
         private void OnJumped() => GameAudio.PlayVaried("jump", 0.8f);

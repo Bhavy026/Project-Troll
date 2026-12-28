@@ -29,6 +29,7 @@ namespace ProjectTroll.Progression
         public static void Reload()
         {
             data = null;
+            SaveError = null;
             Platform.PlatformServices.Reset(); // re-reads achievements from the new save
         }
 
@@ -98,10 +99,21 @@ namespace ProjectTroll.Progression
             Data.lastPlayedLevel = level.levelId;
         }
 
+        /// <summary>Why the last save failed (null if it worked). Shown to the player by the UI.</summary>
+        public static string SaveError { get; private set; }
+
         public static void Save()
         {
-            try { SaveSystem.Save(Data); }
-            catch (System.Exception e) { Debug.LogError($"[GameProgress] Saving failed: {e.Message}"); }
+            try
+            {
+                SaveSystem.Save(Data);
+                SaveError = null;
+            }
+            catch (System.Exception e)
+            {
+                SaveError = e.Message;
+                Debug.LogError($"[GameProgress] Saving failed: {e.Message}");
+            }
         }
 
         public static void Load(LevelDefinition level)

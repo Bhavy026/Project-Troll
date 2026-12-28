@@ -19,7 +19,7 @@ MonoBehaviour:
   sceneName: W2-L24
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 4
-  parTime: 42
+  parTime: 46
   trapTags:
   - chaser
   - sky-drop
@@ -33,6 +33,7 @@ MonoBehaviour:
   - decoy-spikes
   - fake-checkpoint
   - fake-exit
+  - arrow
   checkpointCount: 1
   solutionRoute: 'R
 
@@ -60,5 +61,11 @@ MonoBehaviour:
 
     @x>124.6; J
 
-    @x>141.6; J'
+    @x>136.4; S; @arrow5
+
+    J
+
+    @g; R
+
+    @x>153.6; J'
   designNotes: World 2 finale. Ends with a fake flag and a runaway exit.

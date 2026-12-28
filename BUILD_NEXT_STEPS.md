@@ -33,7 +33,7 @@
 - [ ] Audio (not part of M5).
 
 ## Testing
-- PlayMode tests: 106/106 pass — movement (20), traps (18), save system (7), progression and level tricks (12), UI/audio/platform (13), level validation (36).
+- PlayMode tests: 145/145 pass — movement (20), traps (18), save system (9), progression and level tricks (12), UI/audio/platform/gamepad (14), level validation (36), random-input robustness (36).
   `Unity -batchmode -projectPath Unity -runTests -testPlatform PlayMode -testResults results.xml`
 - Mutation-checked: disabling coyote time, jump buffering, level reset or platform carrying makes tests fail.
 - In-build scripted playtest (development builds only):
@@ -91,9 +91,22 @@
 - [ ] Steam: add a `SteamPlatformServices` (e.g. Steamworks.NET) when the app ID exists.
 - [ ] Key rebinding (the plan lists "input preferences"); gamepad tested in code only, not on hardware.
 
-## Next — M8 QA and optimization
-- Windows build (install the Windows Build Support module in Unity Hub), Linux QA build,
-  all-level completion report, save/load results, performance report, bug fixing.
+## M8 QA and optimization — done for Linux (report: `docs/QA/M8_QA_Report.md`)
+- [x] All-level completion report: 36/36 levels finished without dying in the built game, real time.
+- [x] Random-input "monkey" test on every level (`LevelRobustnessTests`): no escapes, stuck states or errors.
+- [x] Save/load across real restarts (`Tools/QA/save_tests.sh`): restore, damaged save, both damaged,
+      read-only folder. QA runs use `-savefile <path>`, never the real save.
+- [x] Fixed: damaged saves are kept as `save.json.damaged-<time>` instead of being overwritten (critical).
+- [x] Fixed: a failed save now shows "CAN'T SAVE PROGRESS" on the menu and in the HUD (major).
+- [x] Performance: ~290-310 fps average at 1366x768 on Intel Iris Xe; 99th-percentile frame under 6 ms;
+      memory flat across levels; HUD text no longer rebuilt every frame.
+- [x] Compatibility: OpenGL and Vulkan; 640x360 to 1920x1080 including 1366x768 and 4:3; fullscreen and
+      windowed switching; no audio device; keyboard and (virtual) gamepad; clean first launch.
+- [ ] Windows build and Windows QA (install Windows Build Support in Unity Hub).
+- [ ] Blind playtests, a physical gamepad, listening to the audio, other Linux distributions.
+
+## Next — M9 Release preparation
+- Store page assets (capsule art, screenshots, trailer), Steam app setup and review, final builds.
 
 ## Regenerating scenes
 `Tools > Project Troll > Build Bootstrap Scene` and `Build Trap Test Room` (overwrite the scenes and prefabs).

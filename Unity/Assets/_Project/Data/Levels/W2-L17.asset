@@ -19,12 +19,13 @@ MonoBehaviour:
   sceneName: W2-L17
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 3
-  parTime: 15
+  parTime: 19
   trapTags:
   - disappearing-floor
   - decoy-floor
   - lava
   - hidden-spikes
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
@@ -34,5 +35,11 @@ MonoBehaviour:
 
     @x>36.1; J
 
-    @x>45.5; J'
+    @x>45.5; J
+
+    @x>55.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: 'Cracked plates over lava: some hold forever, some drop. Same look.'

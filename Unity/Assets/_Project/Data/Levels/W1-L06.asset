@@ -19,19 +19,28 @@ MonoBehaviour:
   sceneName: W1-L06
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 1
-  parTime: 20
+  parTime: 23
   trapTags:
   - moving-platform
   - decoy-spikes
   - trapdoor
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
-    @x>14.9; S
+    @x>5.4; S; @arrow5
 
-    @x>28.5; @t0.4; R
+    J
 
-    @x>36.6; S
+    @g; R
+
+    R
+
+    @x>26.9; S
+
+    @x>40.5; @t0.4; R
+
+    @x>48.6; S
 
     @y>7.66; R'
   designNotes: Ride the platform and the lift. On the ledge, the spikes are a bluff; jumping them is the mistake.

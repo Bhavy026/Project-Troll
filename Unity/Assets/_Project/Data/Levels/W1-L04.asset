@@ -19,10 +19,11 @@ MonoBehaviour:
   sceneName: W1-L04
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 2
-  parTime: 14
+  parTime: 19
   trapTags:
   - disappearing-floor
   - decoy-floor
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
@@ -30,5 +31,11 @@ MonoBehaviour:
 
     @x>23.1; J
 
-    @x>41.1; J'
+    @x>41.1; J
+
+    @x>51.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: Some cracked floors hold and some don't. They look identical.

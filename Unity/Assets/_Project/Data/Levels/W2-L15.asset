@@ -19,23 +19,32 @@ MonoBehaviour:
   sceneName: W2-L15
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 3
-  parTime: 25
+  parTime: 28
   trapTags:
   - moving-platform
   - lava
   - spikes
   - decoy-spikes
   - trapdoor
+  - arrow
   checkpointCount: 0
-  solutionRoute: 'R; @x>8.6; S
+  solutionRoute: 'R
 
-    @px>14; @px<12; R; @x>11.5; S
+    @x>5.4; S; @arrow5
 
-    @x>23.6; R; J
+    J
 
-    @x>31.0; S
+    @g; R
 
-    @py>4; @py<3.3; R; @x>32.9; S
+    R; @x>20.6; S
+
+    @px>26.0; @px<24.0; R; @x>23.5; S
+
+    @x>35.6; R; J
+
+    @x>43.0; S
+
+    @py>4; @py<3.3; R; @x>44.9; S
 
     @y>8.66; R'
   designNotes: A shuttle that never stops and a lift that keeps moving. On top, the spikes are a bluff.

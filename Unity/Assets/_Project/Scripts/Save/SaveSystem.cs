@@ -17,11 +17,24 @@ namespace ProjectTroll.Save
 
         private static string path;
 
-        /// <summary>Save file location. Defaults to persistentDataPath/save.json; tests override it.</summary>
+        /// <summary>
+        /// Save file location. Defaults to persistentDataPath/save.json, or the path after the
+        /// <c>-savefile</c> launch option (QA runs use it to keep away from the player's real save).
+        /// Tests set it directly; setting null goes back to the default.
+        /// </summary>
         public static string FilePath
         {
-            get => path ??= Path.Combine(Application.persistentDataPath, "save.json");
+            get => path ??= DefaultPath();
             set => path = value;
+        }
+
+        private static string DefaultPath()
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(args, "-savefile");
+            if (i >= 0 && i + 1 < args.Length && !string.IsNullOrWhiteSpace(args[i + 1]))
+                return Path.GetFullPath(args[i + 1]);
+            return Path.Combine(Application.persistentDataPath, "save.json");
         }
 
         public static string BackupPath => FilePath + ".bak";
@@ -33,13 +46,15 @@ namespace ProjectTroll.Save
         public static SaveData Load()
         {
             if (TryRead(FilePath, out var data)) { LastLoadSource = Source.Main; return data; }
+            KeepDamagedCopy(FilePath); // before any later save overwrites it
             if (TryRead(BackupPath, out data))
             {
                 Debug.LogWarning("[SaveSystem] Save file missing or damaged; restored from backup.");
                 LastLoadSource = Source.Backup;
                 return data;
             }
-            if (File.Exists(FilePath)) Debug.LogWarning("[SaveSystem] Save and backup unreadable; starting fresh.");
+            KeepDamagedCopy(BackupPath);
+            if (File.Exists(FilePath)) Debug.LogWarning("[SaveSystem] Save and backup unreadable; starting fresh (damaged copies kept).");
             LastLoadSource = Source.Fresh;
             return new SaveData();
         }
@@ -66,6 +81,28 @@ namespace ProjectTroll.Save
                 File.Move(TempPath, FilePath);
             }
         }
+
+        /// <summary>
+        /// Copies an existing but unreadable save to "&lt;name&gt;.damaged-&lt;time&gt;" so nothing the player had is
+        /// ever destroyed by the next save (it may be recoverable by hand). Keeps the 3 newest copies.
+        /// </summary>
+        private static void KeepDamagedCopy(string file)
+        {
+            try
+            {
+                if (!File.Exists(file) || new FileInfo(file).Length == 0) return;
+                string copy = $"{file}.damaged-{DateTime.Now:yyyyMMdd-HHmmss}";
+                if (!File.Exists(copy)) File.Copy(file, copy);
+                var old = Directory.GetFiles(Path.GetDirectoryName(file), Path.GetFileName(file) + ".damaged-*")
+                    .OrderByDescending(f => f).Skip(3);
+                foreach (var f in old) File.Delete(f);
+                Debug.LogWarning($"[SaveSystem] Kept a copy of the damaged file: {copy}");
+            }
+            catch (Exception e) { Debug.LogWarning($"[SaveSystem] Could not keep a copy of {file}: {e.Message}"); }
+        }
+
+        /// <summary>QA: can this file be read as a valid save?</summary>
+        public static bool TryReadForQa(string file) => TryRead(file, out _);
 
         public static void DeleteAll()
         {

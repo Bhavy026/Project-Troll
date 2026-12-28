@@ -19,12 +19,13 @@ MonoBehaviour:
   sceneName: W1-L05
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 2
-  parTime: 19
+  parTime: 26
   trapTags:
   - falling-ceiling
-  - decoy-crusher
+  - hanging-crusher
   - hesitation
   - hidden-block
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
@@ -32,9 +33,19 @@ MonoBehaviour:
 
     R; @x>10.6; J
 
-    @x>31.4; J0.12
+    @x>26.4; S; @landed; @t0.2
 
-    @x>43.0; S; @t0.9
+    R; @x>27.1; J
 
-    R; @x>43.6; J'
+    @x>37.4; J0.12
+
+    @x>49.0; S; @t0.9
+
+    R; @x>49.6; J
+
+    @x>59.4; S; @arrow5
+
+    J
+
+    @g; R'
   designNotes: 'A real crusher, then a fake one: wait under the plain ceiling for it to fall and the ceiling falls instead. A normal jump hits an invisible block.'

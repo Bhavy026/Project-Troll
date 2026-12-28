@@ -66,10 +66,16 @@ Each trap must have clear states, activation conditions, collision behaviour, re
 Every level plays against the player's instincts:
 
 - **What looks wrong is often fine.** Spikes that sink as you walk up (`f`), cracked floors that
-  never break (`k`), crushers that never fall (`u`), and a flag where nothing happens.
+  never break (`k`), and a flag where nothing happens.
 - **What looks normal is often the trap.** Plain ground that drops (`T`), a plain ceiling that falls
   (`G`), an ordinary plank that drops (`P`), an invisible block in the obvious jump (`i`), a
   checkpoint flag that saves nothing and springs a trap (`K`), and waiting in the "safe" spot (`%`).
+- **Some things come for you.** A crusher with no tripwire that drops where you are heading (`u`),
+  a boulder from the sky, a statue that chases, and an arrow in every level: at ankle height you
+  must jump it; at head height jumping is the mistake.
+- **Every death gets a line.** The message under "DEATH n" depends on what killed you (spikes,
+  crusher, arrow, statue, boulder, lava, a floor that gave way, a fall), mocks repeating the same
+  death, and marks milestones (first death, 10/25/50 on one level, 100/250/500/1000 overall).
 - **The same look means different things.** Real and decoy versions share identical art, so the
   player has to read the level's context, not the sprite.
 - **Fairness:** each trick is met first where the cost is low (early in a level, before a checkpoint);

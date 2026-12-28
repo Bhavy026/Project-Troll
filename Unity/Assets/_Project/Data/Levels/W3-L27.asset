@@ -19,22 +19,31 @@ MonoBehaviour:
   sceneName: W3-L27
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 4
-  parTime: 20
+  parTime: 23
   trapTags:
   - hidden-spikes
   - trapdoor
   - spikes
   - decoy-spikes
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
-    @x>8.0; J
+    @x>5.4; S; @arrow5
 
-    @x>13.8; J
+    J
+
+    @g; R
+
+    R
+
+    @x>20.0; J
+
+    @x>25.8; J
 
     @g; J
 
-    @x>29.6; J
+    @x>41.6; J
 
-    @x>40.9; J'
+    @x>52.9; J'
   designNotes: Two tall steps with spikes on the second. At the end, the spikes bluff.

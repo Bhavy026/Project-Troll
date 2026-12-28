@@ -34,3 +34,4 @@ Builds/
 
 # Unity test runner output
 Unity/TestResults-*.xml
+__pycache__/

@@ -80,7 +80,7 @@ namespace ProjectTroll.Tools
         {
             if (State != Status.Running) return State;
             if (exitReached) return Finish(Status.Succeeded, $"exit reached in {Time.time - startTime:F2}s");
-            if (life.IsDead) return Finish(Status.Failed, $"died at ({X:F2}, {Y:F2}) during step {index + 1} '{Current}'");
+            if (life.IsDead) return Finish(Status.Failed, $"died (by {life.LastDeathCause}) at ({X:F2}, {Y:F2}) during step {index + 1} '{Current}'");
             if (Time.time - startTime > timeout) return Finish(Status.Failed, $"timed out at ({X:F2}, {Y:F2}) on step {index + 1} '{Current}'");
 
             UpdateJump();
@@ -140,6 +140,26 @@ namespace ProjectTroll.Tools
         private bool Wait(string c)
         {
             if (c == "g") return player.IsGrounded && Time.time - jumpStart > 0.15f;
+            if (c.StartsWith("arrow"))
+            {
+                // wait until an arrow in flight is this close (to the right): then jump it
+                float near = c.Length > 5 ? Num(c.Substring(5)) : 3f;
+                foreach (var a in UnityEngine.Object.FindObjectsByType<Arrow>())
+                    if (a.IsFlying && a.transform.position.x > X && a.transform.position.x - X < near) return true;
+                return false;
+            }
+            if (c == "landed")
+            {
+                // wait until the nearest aimed crusher ahead has come down
+                FallingCeiling best = null;
+                float bestDx = float.MaxValue;
+                foreach (var f in UnityEngine.Object.FindObjectsByType<FallingCeiling>())
+                {
+                    float dx = f.StartPosition.x - X;
+                    if (f.AimsAtPlayer && dx > -0.5f && dx < bestDx) { best = f; bestDx = dx; }
+                }
+                return best == null || (best.HasLanded && best.transform.position.y < best.StartPosition.y - 1f);
+            }
             if (c.StartsWith("safe"))
             {
                 float need = c.Length > 4 ? Num(c.Substring(4)) : 0.8f;

@@ -19,19 +19,28 @@ MonoBehaviour:
   sceneName: W3-L30
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 4
-  parTime: 20
+  parTime: 23
   trapTags:
   - fake-exit
   - hidden-spikes
   - spikes
   - moving-platform
   - decoy-spikes
+  - arrow
   checkpointCount: 0
   solutionRoute: 'R
 
-    @x>16.4; J
+    @x>5.4; S; @arrow5
 
-    @x>33.6; S
+    J
+
+    @g; R
+
+    R
+
+    @x>28.4; J
+
+    @x>45.6; S
 
     @y>9.66; R'
   designNotes: The spikes at the start sink, but jumping them wakes the hidden ones. The exit flees up the tower.

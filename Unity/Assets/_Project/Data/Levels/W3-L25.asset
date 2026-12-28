@@ -19,23 +19,32 @@ MonoBehaviour:
   sceneName: W3-L25
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 3
-  parTime: 25
+  parTime: 28
   trapTags:
   - trapdoor
   - platform
   - hidden-spikes
   - spikes
   - decoy-spikes
+  - arrow
   checkpointCount: 1
   solutionRoute: 'R
 
-    @x>9.1; J
+    @x>5.4; S; @arrow5
 
-    @x>16.0; J
+    J
 
-    @x>35.1; J
+    @g; R
 
-    @x>42.4; J
+    R
 
-    @x>52.5; J'
+    @x>21.1; J
+
+    @x>28.0; J
+
+    @x>47.1; J
+
+    @x>54.4; J
+
+    @x>64.5; J'
   designNotes: Jump the low tripwire to keep the floor. At the end, the spikes are bluffing.
