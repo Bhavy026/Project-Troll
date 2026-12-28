@@ -19,8 +19,9 @@ MonoBehaviour:
   sceneName: W2-L21
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 3
-  parTime: 25
+  parTime: 32
   trapTags:
+  - chaser
   - trapdoor
   - falling-ceiling
   - checkpoint
@@ -37,11 +38,15 @@ MonoBehaviour:
 
     R; @x>19.6; J
 
-    @x>30.1; J
+    @x>36.1; J
 
-    @x>39.9; J
+    @x>43.6; J
 
-    @x>56.5; S; @px>60.5; @px<60.0; R; @x>58.5; S
+    @x>52.1; J
 
-    @x>65.5; R; J'
+    @x>74.9; J
+
+    @x>91.5; S; @px>95.5; @px<95.0; R; @x>93.5; S
+
+    @x>100.5; R; J'
   designNotes: Trapdoors, a press, a fake press and a shuttle over lava.

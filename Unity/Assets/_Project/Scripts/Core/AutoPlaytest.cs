@@ -10,6 +10,7 @@ using ProjectTroll.Progression;
 using ProjectTroll.Save;
 using ProjectTroll.Tools;
 using ProjectTroll.Traps;
+using ProjectTroll.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -32,6 +33,7 @@ namespace ProjectTroll.Core
         private string outDir;
         private string sceneName;
         private string levels;
+        private bool menus;
         private readonly HashSet<Key> routeKeys = new HashSet<Key>();
         private readonly StringBuilder log = new StringBuilder();
         private PlayerController player;
@@ -52,7 +54,8 @@ namespace ProjectTroll.Core
             t.outDir = Arg(args, "-autoplaytest-out") ?? Application.persistentDataPath;
             t.sceneName = Arg(args, "-autoplaytest-scene");
             t.levels = Arg(args, "-autoplaytest-levels");
-            if (t.sceneName == null && t.levels == null) t.sceneName = "Bootstrap";
+            t.menus = Array.IndexOf(args, "-autoplaytest-menus") >= 0;
+            if (t.sceneName == null && t.levels == null && !t.menus) t.sceneName = "Bootstrap";
             Directory.CreateDirectory(t.outDir);
             SaveSystem.FilePath = Path.Combine(t.outDir, "autoplay_save.json"); // never touch the real save
             SaveSystem.DeleteAll();
@@ -88,6 +91,12 @@ namespace ProjectTroll.Core
             keyboard.MakeCurrent();
             LevelExit.Reached += _ => exitReached = true;
 
+            if (menus)
+            {
+                yield return MenusScenario();
+                Finish();
+                yield break;
+            }
             if (levels != null)
             {
                 yield return LevelsScenario();
@@ -298,6 +307,82 @@ namespace ProjectTroll.Core
         {
             float end = Time.time + timeout;
             while (!condition() && Time.time < end) yield return null;
+        }
+
+        // ---------------- Menus tour (M7) ----------------
+
+        private IEnumerator UiShot(string name)
+        {
+            yield return new WaitForSecondsRealtime(0.4f);
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(Path.Combine(outDir, name + ".png"));
+            Write($"SHOT {name} top={(GameUI.Instance != null && GameUI.Instance.Top != null ? GameUI.Instance.Top.GetType().Name : "none")}");
+            yield return null;
+        }
+
+        private IEnumerator Tap(Key key)
+        {
+            held = new[] { key };
+            yield return null;
+            yield return null;
+            held = Array.Empty<Key>();
+            yield return null;
+            yield return null;
+        }
+
+        private IEnumerator MenusScenario()
+        {
+            var cat = GameProgress.Catalog;
+            for (int i = 0; i < 14; i++) GameProgress.RecordCompletion(cat.levels[i], 8f + i * 1.7f, i % 4);
+            GameProgress.Data.totalDeaths = 57;
+            SceneManager.LoadScene("Boot");
+            yield return new WaitForSecondsRealtime(0.6f);
+            Audio.AudioManager.Ensure();
+            GameSettings.Apply(false);
+            GameUI.Ensure().ShowMainMenu();
+            yield return UiShot("m01_main_menu");
+            Check("main menu shown", GameUI.Instance.Top is MainMenuScreen, GameUI.Instance.Top?.GetType().Name);
+            Check("menu music", Audio.AudioManager.Instance.CurrentMusic == "menu", Audio.AudioManager.Instance.CurrentMusic);
+
+            yield return Tap(Key.DownArrow);
+            yield return Tap(Key.Enter);
+            yield return UiShot("m02_level_select");
+            Check("keyboard opens level select", GameUI.Instance.Top is LevelSelectScreen, GameUI.Instance.Top?.GetType().Name);
+            yield return Tap(Key.Escape);
+            GameUI.Instance.Push(new SettingsScreen());
+            yield return UiShot("m03_settings");
+            GameUI.Instance.Pop();
+            GameUI.Instance.Push(new AchievementsScreen());
+            yield return UiShot("m04_achievements");
+            GameUI.Instance.ShowMainMenu();
+            yield return null;
+
+            yield return Tap(Key.Enter); // CONTINUE
+            yield return new WaitForSecondsRealtime(1.0f);
+            Check("continue loads the next level", SceneManager.GetActiveScene().name == "W2-L15", SceneManager.GetActiveScene().name);
+            yield return UiShot("m05_level_banner_hud");
+            var lifeHere = FindAnyObjectByType<PlayerLife>();
+            if (lifeHere == null) yield break;
+            lifeHere.Die();
+            yield return new WaitForSecondsRealtime(0.15f);
+            yield return UiShot("m06_death_taunt");
+            yield return new WaitForSecondsRealtime(1.2f);
+            yield return Tap(Key.Escape);
+            yield return UiShot("m07_pause");
+            Check("esc pauses", Time.timeScale == 0f && GameUI.Instance.Top is PauseScreen, $"timeScale={Time.timeScale}");
+            yield return Tap(Key.Escape);
+            Check("esc resumes", Time.timeScale == 1f && GameUI.Instance.Top == null, $"timeScale={Time.timeScale}");
+
+            var playerHere = FindAnyObjectByType<PlayerController>();
+            var exit = FindAnyObjectByType<LevelExit>();
+            playerHere.ResetMotion();
+            playerHere.GetComponent<Rigidbody2D>().position = exit.transform.position;
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return UiShot("m08_results");
+            Check("results shown", GameUI.Instance.Top is ResultsScreen, GameUI.Instance.Top?.GetType().Name);
+            GameUI.Instance.ShowCredits();
+            yield return UiShot("m09_credits");
+            Write($"INFO achievements={string.Join(",", GameProgress.Data.achievements)}");
         }
 
         private IEnumerator Shot(string name)

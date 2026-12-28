@@ -19,8 +19,9 @@ MonoBehaviour:
   sceneName: W1-L10
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 2
-  parTime: 15
+  parTime: 19
   trapTags:
+  - sky-drop
   - trapdoor
   - decoy-spikes
   - fake-checkpoint
@@ -29,7 +30,9 @@ MonoBehaviour:
 
     @x>9.9; J
 
-    @x>31.9; J
+    @x>22.6; S; @t1.3; R
 
-    @x>41.6; J'
+    @x>43.9; J
+
+    @x>53.6; J'
   designNotes: Floors drop as you approach, plain floors drop when you jump, and a friendly flag drops the floor behind it.

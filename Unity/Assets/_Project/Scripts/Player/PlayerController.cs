@@ -90,6 +90,13 @@ namespace ProjectTroll.Player
             bool pressed = false;
             bool held = false;
 
+            if (UI.GameUI.BlocksGameplayInput)
+            {
+                moveInput = 0f;
+                jumpHeld = false;
+                return;
+            }
+
             var kb = Keyboard.current;
             if (kb != null)
             {

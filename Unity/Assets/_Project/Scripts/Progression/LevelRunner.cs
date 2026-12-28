@@ -1,20 +1,23 @@
-using System.Collections;
+using ProjectTroll.Audio;
 using ProjectTroll.Gameplay;
 using ProjectTroll.Levels;
 using ProjectTroll.Player;
 using UnityEngine;
+using ProjectTroll.UI;
 using UnityEngine.InputSystem;
 
 namespace ProjectTroll.Progression
 {
     /// <summary>
     /// One per level scene. Times the run, counts deaths, handles restart (R / gamepad Select),
-    /// records completion in the save when the exit is reached, then loads the next level.
+    /// records completion in the save when the exit is reached, shows the results, then loads
+    /// the next level (after the last one: the credits). Starts the world's music and the HUD.
     /// </summary>
     public class LevelRunner : MonoBehaviour
     {
         [SerializeField] private LevelDefinition level;
-        [SerializeField] private float nextLevelDelay = 1.2f;
+        [Tooltip("Results screen continues on its own after this many seconds (< 0: wait for a button).")]
+        [SerializeField] private float nextLevelDelay = 2.5f;
 
         public static LevelRunner Current { get; private set; }
 
@@ -27,6 +30,8 @@ namespace ProjectTroll.Progression
         private float startTime;
         private float completedAt;
         private bool completed;
+        private PlayerController controller;
+        private bool advancing;
 
         public void Configure(LevelDefinition definition) => level = definition;
 
@@ -40,6 +45,11 @@ namespace ProjectTroll.Progression
         {
             LevelExit.Reached -= OnExitReached;
             if (life != null) life.Died -= OnDied;
+            if (controller != null)
+            {
+                controller.Jumped -= OnJumped;
+                controller.Landed -= OnLanded;
+            }
             if (Current == this) Current = null;
         }
 
@@ -47,14 +57,24 @@ namespace ProjectTroll.Progression
         {
             life = FindAnyObjectByType<PlayerLife>();
             if (life != null) life.Died += OnDied;
+            controller = life != null ? life.GetComponent<PlayerController>() : null;
+            if (controller != null)
+            {
+                controller.Jumped += OnJumped;
+                controller.Landed += OnLanded;
+            }
             startTime = Time.time;
             GameProgress.MarkPlaying(level);
+            AudioManager.Ensure();
+            GameSettings.Apply(display: false);
+            if (level != null) AudioManager.Instance.PlayMusic("world" + Mathf.Clamp(level.world, 1, 3));
+            GameUI.Ensure().OnLevelStarted(level);
             Debug.Log($"[LevelRunner] {(level != null ? level.levelId + " " + level.displayName : "(no level)")}");
         }
 
         private void Update()
         {
-            if (completed) return;
+            if (completed || GameUI.BlocksGameplayInput) return;
             var kb = Keyboard.current;
             var pad = Gamepad.current;
             if ((kb != null && kb.rKey.wasPressedThisFrame) || (pad != null && pad.selectButton.wasPressedThisFrame))
@@ -79,6 +99,15 @@ namespace ProjectTroll.Progression
         {
             Deaths++;
             GameProgress.RecordDeath(level);
+            GameAudio.Play("death");
+            if (GameUI.Instance != null) GameUI.Instance.OnDeath(Deaths);
+        }
+
+        private void OnJumped() => GameAudio.PlayVaried("jump", 0.8f);
+
+        private void OnLanded(float impact)
+        {
+            if (impact > 4f) GameAudio.PlayVaried("land", Mathf.Clamp01(impact / 18f));
         }
 
         private void OnExitReached(LevelExit exit)
@@ -86,21 +115,23 @@ namespace ProjectTroll.Progression
             if (completed) return;
             completed = true;
             completedAt = Time.time;
+            var before = level != null ? GameProgress.Data.Find(level.levelId) : null;
+            float previousBest = before != null ? before.bestTime : 0f;
             GameProgress.RecordCompletion(level, ElapsedTime, Deaths);
             Debug.Log($"[LevelRunner] Completed {level?.levelId} in {ElapsedTime:F2}s with {Deaths} deaths.");
-            if (nextLevelDelay >= 0f) StartCoroutine(LoadNext());
+            GameAudio.Play("exit");
+            bool newBest = previousBest > 0f && ElapsedTime < previousBest;
+            GameUI.Ensure().ShowResults(level, ElapsedTime, Deaths, newBest, nextLevelDelay, Advance);
         }
 
-        private IEnumerator LoadNext()
+        /// <summary>Leave the finished level: the next one, or the credits after the last.</summary>
+        public void Advance()
         {
-            yield return new WaitForSeconds(nextLevelDelay);
+            if (advancing) return;
+            advancing = true;
             var next = GameProgress.Next(level);
-            if (next == null)
-            {
-                Debug.Log("[LevelRunner] Final level complete. Returning to the first level until menus exist (M7).");
-                next = GameProgress.Catalog.levels[0];
-            }
-            GameProgress.Load(next);
+            if (next != null) GameUI.Ensure().StartLevel(next);
+            else GameUI.Ensure().ShowCredits();
         }
     }
 }

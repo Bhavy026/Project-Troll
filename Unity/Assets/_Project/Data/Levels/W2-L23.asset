@@ -19,8 +19,9 @@ MonoBehaviour:
   sceneName: W2-L23
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 4
-  parTime: 28
+  parTime: 32
   trapTags:
+  - sky-drop
   - lava
   - disappearing-floor
   - falling-ceiling
@@ -47,7 +48,9 @@ MonoBehaviour:
 
     @g; J
 
-    @x>80.1; J
+    @x>73.6; S; @t1.3; R
 
-    @x>89.9; J'
+    @x>92.1; J
+
+    @x>101.9; J'
   designNotes: A long gauntlet through the foundry with two checkpoints.

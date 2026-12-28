@@ -771,6 +771,104 @@ def lava_strip(t):
     return c
 
 
+def statue(state):
+    """T20 chaser: a squat stone gargoyle. state 0 = asleep (looks like decoration), 1/2 = awake frames."""
+    c = Canvas(16, 16)
+    stone, dk, hi = hexc("8d8f99"), hexc("5d5f6a"), hexc("b9bbc4")
+    if state:
+        stone, dk, hi = hexc("7a7484"), hexc("4a4352"), hexc("a79fb2")
+    lift = 1 if state == 2 else 0
+    for x in range(16):
+        for y in range(16):
+            dx, dy = (x - 7.5) / 6.5, (y - 7 - lift) / 6.0
+            if dx * dx + dy * dy > 1 or y < 1 + lift:
+                continue
+            col = stone if (x + y) % 5 else shade(stone, 0.92)
+            if dy > 0.55 and dx < 0:
+                col = hi
+            if dy < -0.6:
+                col = dk
+            c.put(x, y, col)
+    for ex in (1, 13) if True else ():
+        for k in range(3):                       # little ears / horns
+            c.put(ex + (k if ex == 1 else -k) // 2, 12 + lift + k, dk)
+    if state == 0:
+        for x in (4, 5, 10, 11):                 # closed eyes
+            c.put(x, 8, dk)
+        if True:
+            c.put(7, 5, dk); c.put(8, 5, dk)     # calm mouth
+        for x in range(2, 14):                   # pedestal
+            c.put(x, 0, hexc("6b6355")); 
+    else:
+        for (x, y) in ((4, 8), (5, 8), (10, 8), (11, 8), (4, 9), (11, 9)):
+            c.put(x, y + lift, hexc("ff4a3a"))   # glowing eyes
+        c.put(5, 9 + lift, hexc("ffd0a0")); c.put(10, 9 + lift, hexc("ffd0a0"))
+        for x in range(5, 11):                   # open mouth with teeth
+            c.put(x, 4 + lift, hexc("2a1620"))
+            if x % 2 == 0:
+                c.put(x, 5 + lift, hexc("f2ede0"))
+        wing = 3 if state == 1 else 1            # flapping stubby wings
+        for k in range(wing):
+            c.put(0, 8 + lift + k, dk); c.put(15, 8 + lift + k, dk)
+    c.outline(OUT)
+    return c
+
+
+def boulder():
+    c = Canvas(16, 16)
+    base, dk, hi = hexc("7d6a58"), hexc("4e4034"), hexc("a8927a")
+    for x in range(16):
+        for y in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d > 7.2 - (0.8 if (x * 3 + y) % 7 == 0 else 0):
+                continue
+            col = base
+            if (x - 7.5) * -0.6 + (y - 7.5) * 0.8 > 3:
+                col = hi
+            elif (x - 7.5) * 0.6 + (y - 7.5) * -0.8 > 3:
+                col = dk
+            c.put(x, y, col)
+    for (x, y) in ((5, 6), (6, 5), (10, 9), (9, 10), (11, 4)):
+        c.put(x, y, dk)
+    c.outline(OUT)
+    return c
+
+
+def drop_shadow():
+    c = Canvas(16, 4)
+    for x in range(16):
+        for y in range(4):
+            if ((x - 7.5) / 8) ** 2 + ((y - 1.5) / 2) ** 2 <= 1:
+                c.put(x, y, hexc("1a1420", 150 if abs(x - 7.5) < 5 else 90))
+    return c
+
+
+def arrow():
+    c = Canvas(16, 5)
+    for x in range(3, 14):
+        c.put(x, 2, hexc("8a6238"))
+    for k in range(3):                            # head points left
+        for y in range(2 - k, 3 + k):
+            c.put(k, y, hexc("c8ccd6") if k else hexc("eef0f4"))
+    for x in (13, 14, 15):                        # fletching
+        c.put(x, 3 + (x - 13) // 2, hexc("d84a4a")); c.put(x, 1 - (x - 13) // 2, hexc("d84a4a"))
+    c.put(3, 2, hexc("5a3e22"))
+    return c
+
+
+def edge_warning():
+    c = Canvas(8, 8)
+    for x in range(8):
+        for y in range(8):
+            if abs(x - 3.5) + abs(y - 3.5) <= 4:
+                c.put(x, y, hexc("f0b73a"))
+    for y in (3, 4, 5, 6):
+        c.put(3, y, hexc("2a1620")); c.put(4, y, hexc("2a1620"))
+    c.put(3, 1, hexc("2a1620")); c.put(4, 1, hexc("2a1620"))
+    c.outline(OUT)
+    return c
+
+
 def main():
     root = sys.argv[1]
     for theme, t in THEMES.items():
@@ -794,6 +892,12 @@ def main():
     save(checkpoint(False), root, "Traps/checkpoint_off.png")
     save(checkpoint(True), root, "Traps/checkpoint_on.png")
     save(lift(), root, "Traps/lift.png", border=[3, 0, 3, 0])
+    for st in range(3):
+        save(statue(st), root, f"Traps/statue_{st}.png")
+    save(boulder(), root, "Traps/boulder.png")
+    save(drop_shadow(), root, "Traps/drop_shadow.png")
+    save(arrow(), root, "Traps/arrow.png")
+    save(edge_warning(), root, "Traps/edge_warning.png")
     for f in range(4):
         save(portal(f), root, f"Traps/portal_{f}.png")
     px = Canvas(1, 1)

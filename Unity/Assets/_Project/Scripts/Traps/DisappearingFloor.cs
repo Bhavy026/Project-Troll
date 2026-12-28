@@ -1,3 +1,4 @@
+using ProjectTroll.Audio;
 using UnityEngine;
 
 namespace ProjectTroll.Traps
@@ -24,7 +25,11 @@ namespace ProjectTroll.Traps
         }
 
         protected override void OnReset() => SetSolid(true);
-        protected override void OnActivated() => SetSolid(false);
+        protected override void OnActivated()
+        {
+            SetSolid(false);
+            GameAudio.PlayVaried("crumble", 0.8f);
+        }
         protected override void OnDeactivated() => SetSolid(true);
 
         protected override void OnFixedTick()

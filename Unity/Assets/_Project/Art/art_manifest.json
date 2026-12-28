@@ -904,6 +904,16 @@
    "pivot": []
   },
   {
+   "path": "Traps/arrow.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/boulder.png",
+   "border": [],
+   "pivot": []
+  },
+  {
    "path": "Traps/checkpoint_off.png",
    "border": [],
    "pivot": []
@@ -921,6 +931,16 @@
     4,
     0
    ],
+   "pivot": []
+  },
+  {
+   "path": "Traps/drop_shadow.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/edge_warning.png",
+   "border": [],
    "pivot": []
   },
   {
@@ -961,6 +981,66 @@
   {
    "path": "Traps/spikes_tile.png",
    "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/statue_0.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/statue_1.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "Traps/statue_2.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/cursor.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/font.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/icon_check.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/icon_clock.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/icon_lock.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/icon_skull.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/icon_star.png",
+   "border": [],
+   "pivot": []
+  },
+  {
+   "path": "UI/panel.png",
+   "border": [
+    4,
+    4,
+    4,
+    4
+   ],
    "pivot": []
   },
   {

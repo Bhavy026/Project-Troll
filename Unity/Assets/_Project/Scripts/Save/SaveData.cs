@@ -14,6 +14,8 @@ namespace ProjectTroll.Save
         public List<LevelRecord> levels = new List<LevelRecord>();
         public int totalDeaths;
         public string lastPlayedLevel = "";
+        /// <summary>Achievement IDs unlocked (kept locally even when a store also records them).</summary>
+        public List<string> achievements = new List<string>();
         public SettingsData settings = new SettingsData();
 
         public LevelRecord Find(string levelId) => levels.Find(r => r.levelId == levelId);

@@ -1,3 +1,4 @@
+using ProjectTroll.Audio;
 using UnityEngine;
 
 namespace ProjectTroll.Traps
@@ -37,7 +38,11 @@ namespace ProjectTroll.Traps
             transform.position = authoredPosition;
         }
 
-        protected override void OnActivated() => moveProgress = 0f;
+        protected override void OnActivated()
+        {
+            moveProgress = 0f;
+            GameAudio.Play("fake_exit");
+        }
 
         protected override void OnFixedTick()
         {

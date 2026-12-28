@@ -1,3 +1,4 @@
+using ProjectTroll.Audio;
 using ProjectTroll.Gameplay;
 using ProjectTroll.Player;
 using UnityEngine;
@@ -54,7 +55,11 @@ namespace ProjectTroll.Traps
             SetDangerous(false);
         }
 
-        protected override void OnActivated() => SetDangerous(true);
+        protected override void OnActivated()
+        {
+            SetDangerous(true);
+            GameAudio.Play("trap");
+        }
 
         protected override void OnFixedTick()
         {
@@ -80,6 +85,7 @@ namespace ProjectTroll.Traps
             if (hitGround || fallen >= maxFallDistance)
             {
                 HasLanded = true;
+                GameAudio.PlayVaried("crusher");
                 speed = 0f;
                 SetDangerous(false);
             }

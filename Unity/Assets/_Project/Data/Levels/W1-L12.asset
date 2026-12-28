@@ -19,8 +19,10 @@ MonoBehaviour:
   sceneName: W1-L12
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 3
-  parTime: 26
+  parTime: 33
   trapTags:
+  - arrow
+  - sky-drop
   - trapdoor
   - falling-ceiling
   - decoy-crusher
@@ -39,17 +41,19 @@ MonoBehaviour:
 
     R; @x>19.6; J
 
-    @x>40.9; S
+    @x>52.9; S
 
-    @x>49.6; @t0.3; R
+    @x>61.6; @t0.3; R
 
-    @x>52.6; J
+    @x>67.6; S; @t1.3; R
 
-    @x>60.0; J
+    @x>76.6; J
+
+    @x>84.0; J
 
     @g; J
 
-    @x>72.6; J
+    @x>96.6; J
 
-    @x>89.6; J'
+    @x>113.6; J'
   designNotes: 'World 1 finale: trust nothing that looks safe and fear nothing that looks scary. Then the exit runs.'

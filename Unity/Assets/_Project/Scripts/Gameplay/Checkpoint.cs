@@ -1,3 +1,4 @@
+using ProjectTroll.Audio;
 using System;
 using System.Collections.Generic;
 using ProjectTroll.Player;
@@ -57,11 +58,13 @@ namespace ProjectTroll.Gameplay
             if (fake)
             {
                 SetActive(true); // looks just like the real thing...
+                GameAudio.Play("fake_checkpoint");
                 return;
             }
             foreach (var c in all) if (c != this && !c.fake) c.SetActive(false);
             SetActive(true);
             life.SetSpawn(RespawnPosition);
+            GameAudio.Play("checkpoint");
             if (PixelFx.Instance != null)
                 PixelFx.Instance.Burst((Vector2)transform.position + new Vector2(0.4f, 1.6f), 14, sparkle, 1f, 3f, 0.5f, -2f, 1, 90f, 360f);
             Activated?.Invoke(this);

@@ -19,8 +19,9 @@ MonoBehaviour:
   sceneName: W2-L22
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 3
-  parTime: 22
+  parTime: 25
   trapTags:
+  - arrow
   - moving-platform
   - hidden-spikes
   - timed-spikes
@@ -41,5 +42,5 @@ MonoBehaviour:
 
     @x>44.1; J
 
-    @x>61.6; J'
+    @x>73.6; J'
   designNotes: The platform drops you onto a tripwire; later, a flag and spikes that both lie.

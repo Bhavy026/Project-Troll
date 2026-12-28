@@ -19,8 +19,9 @@ MonoBehaviour:
   sceneName: W1-L11
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 3
-  parTime: 24
+  parTime: 29
   trapTags:
+  - chaser
   - spikes
   - falling-ceiling
   - disappearing-floor
@@ -31,19 +32,21 @@ MonoBehaviour:
   checkpointCount: 1
   solutionRoute: 'R
 
-    @x>6.6; J
+    @x>12.6; J
 
-    @x>15.1; J
+    @x>21.1; J
 
-    @x>25.0; S; @t0.9
+    @x>30.5; J
 
-    R; @x>25.6; J
+    @x>52.0; S; @t0.9
 
-    @x>33.1; J
+    R; @x>52.6; J
 
-    @x>45.9; S
+    @x>60.1; J
 
-    @x>55.6; @t0.3; R
+    @x>72.9; S
 
-    @x>60.5; J'
+    @x>82.6; @t0.3; R
+
+    @x>87.5; J'
   designNotes: Everything so far in one run, with a real checkpoint before the platform.

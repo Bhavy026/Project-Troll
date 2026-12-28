@@ -15,6 +15,7 @@ sys.path.insert(0, HERE)
 
 import gen_character  # noqa: E402
 import gen_world      # noqa: E402
+import gen_ui         # noqa: E402
 
 ART = os.path.normpath(os.path.join(HERE, "..", "..", "Unity", "Assets", "_Project", "Art"))
 
@@ -23,6 +24,7 @@ def main():
     # world, traps, fx (fills gen_world.MANIFEST)
     sys.argv = ["gen_world.py", ART]
     gen_world.main()
+    gen_ui.generate(gen_world.save, ART)
     sprites = dict(gen_world.MANIFEST)
 
     # player frames

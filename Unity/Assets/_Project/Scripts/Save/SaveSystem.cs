@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -109,6 +110,8 @@ namespace ProjectTroll.Save
             data.levels ??= new List<LevelRecord>();
             data.settings ??= new SettingsData();
             data.lastPlayedLevel ??= "";
+            data.achievements ??= new List<string>();
+            data.achievements = data.achievements.Where(a => !string.IsNullOrWhiteSpace(a)).Distinct().ToList();
             var merged = new Dictionary<string, LevelRecord>();
             var order = new List<LevelRecord>();
             foreach (var r in data.levels)

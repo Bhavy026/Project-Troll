@@ -1,3 +1,4 @@
+using ProjectTroll.Audio;
 using ProjectTroll.Gameplay;
 using ProjectTroll.Player;
 using UnityEngine;
@@ -25,7 +26,11 @@ namespace ProjectTroll.Traps
 
         private void OnCollisionEnter2D(Collision2D c)
         {
-            if (!Revealed && c.collider.GetComponentInParent<PlayerLife>() != null) Show(true);
+            if (!Revealed && c.collider.GetComponentInParent<PlayerLife>() != null)
+            {
+                Show(true);
+                GameAudio.Play("trap", 0.8f, 1.3f);
+            }
         }
 
         private void Show(bool on)

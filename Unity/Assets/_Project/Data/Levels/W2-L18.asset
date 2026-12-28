@@ -19,8 +19,9 @@ MonoBehaviour:
   sceneName: W2-L18
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 3
-  parTime: 27
+  parTime: 29
   trapTags:
+  - arrow
   - timed-spikes
   - decoy-spikes
   - fake-checkpoint
@@ -37,5 +38,5 @@ MonoBehaviour:
 
     @x>32.4; S; @safe0.9; R
 
-    @x>52.6; J'
+    @x>64.6; J'
   designNotes: A corridor of spikes rising in a wave, then two lies in a row.

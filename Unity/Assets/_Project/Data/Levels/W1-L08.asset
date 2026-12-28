@@ -19,8 +19,9 @@ MonoBehaviour:
   sceneName: W1-L08
   theme: {fileID: 11400000, guid: bcfb036bc87667c0ea2fd7ab4c39588d, type: 2}
   difficulty: 2
-  parTime: 18
+  parTime: 20
   trapTags:
+  - arrow
   - spikes
   - hidden-spikes
   - falling-ceiling

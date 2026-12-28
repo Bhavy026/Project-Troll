@@ -26,7 +26,11 @@ namespace ProjectTroll.Progression
         public static SaveData Data => data ??= SaveSystem.Load();
 
         /// <summary>Forget cached save data (tests, or after changing SaveSystem.FilePath).</summary>
-        public static void Reload() => data = null;
+        public static void Reload()
+        {
+            data = null;
+            Platform.PlatformServices.Reset(); // re-reads achievements from the new save
+        }
 
         public static bool IsCompleted(LevelDefinition level) => level != null && Data.IsCompleted(level.levelId);
 
@@ -72,6 +76,7 @@ namespace ProjectTroll.Progression
             if (level == null) return;
             Data.GetOrAdd(level.levelId).deaths++;
             Data.totalDeaths++;
+            Platform.Achievements.OnDeath();
         }
 
         /// <summary>Marks a level complete, keeps best time / fewest deaths, and saves.</summary>
@@ -83,6 +88,7 @@ namespace ProjectTroll.Progression
             r.completions++;
             if (seconds > 0f && (r.bestTime <= 0f || seconds < r.bestTime)) r.bestTime = seconds;
             if (r.fewestDeaths < 0 || deathsThisRun < r.fewestDeaths) r.fewestDeaths = deathsThisRun;
+            Platform.Achievements.OnLevelCompleted(level, deathsThisRun);
             Save();
         }
 

@@ -19,8 +19,10 @@ MonoBehaviour:
   sceneName: W2-L24
   theme: {fileID: 11400000, guid: 34c0435b3f4178ab7b32d49021dd3783, type: 2}
   difficulty: 4
-  parTime: 33
+  parTime: 42
   trapTags:
+  - chaser
+  - sky-drop
   - lava
   - timed-spikes
   - moving-platform
@@ -42,15 +44,21 @@ MonoBehaviour:
 
     @x>37.5; R; J
 
-    @x>52.0; S; @t0.9
+    @x>56.1; J
 
-    R; @x>52.6; J
+    @x>65.5; J
 
-    @x>60.1; J
+    @x>72.6; J
 
-    @x>69.5; J
+    @x>97.0; S; @t0.9
 
-    @x>86.6; J
+    R; @x>97.6; J
 
-    @x>103.6; J'
+    @x>105.1; J
+
+    @x>115.6; S; @t1.3; R
+
+    @x>124.6; J
+
+    @x>141.6; J'
   designNotes: World 2 finale. Ends with a fake flag and a runaway exit.

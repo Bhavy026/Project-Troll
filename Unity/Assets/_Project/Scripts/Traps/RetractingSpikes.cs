@@ -1,3 +1,4 @@
+using ProjectTroll.Audio;
 using ProjectTroll.Gameplay;
 using ProjectTroll.Player;
 using UnityEngine;
@@ -60,6 +61,7 @@ namespace ProjectTroll.Traps
                 if (Mathf.Abs(d.x) < halfWidth + senseDistance && d.y > -0.5f && d.y < 2.2f)
                 {
                     sinking = true;
+                    GameAudio.Play("trap", 0.4f, 0.8f);
                     hitbox.enabled = false;
                 }
                 return;

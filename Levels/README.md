@@ -44,7 +44,7 @@ grid:                      # the level, top row first; one character = one 16 px
 | `x` | T05 fake exit: flees to the `E` position when triggered |
 | `t` | T08 timed spikes: rise and sink on a fixed cycle |
 | `D` | T11 trapdoor: cracked floor that drops instantly when triggered |
-| `!` | trigger column: fires the nearest triggered trap (`h c x D T G`) to its right |
+| `!` | trigger column: fires the nearest triggered trap (`h c x D T G r R w`) to its right |
 | `?` | trigger column: fires every triggered trap within 10 tiles to its right |
 
 ### "Trust your senses" tricks
@@ -62,6 +62,17 @@ The game's rule: **what looks dangerous is often harmless, and what looks normal
 | `K` | a checkpoint flag (raises like a real one) | saves nothing; springs every `h c x D T G` from 4 tiles behind to 6 tiles ahead |
 | `i` | nothing (invisible) | solid block in the arc of a normal jump; appears when bumped |
 | `%` | nothing | hesitation trigger: fires the traps within 2 tiles if the player stays in the column for 0.45 s. Put it under a `G` next to a `u` so waiting for the "crusher" is what kills you |
+
+### Things that come for you
+
+| Char | What happens |
+|---|---|
+| `a` | T20 chaser: a stone statue (looks like decoration). Walk 2 tiles past it and it wakes and flies straight at you, through walls, at 6.2 tiles/s (you run at 7). Keep moving for ~45 tiles; it crumbles after `chase:` seconds (default 6). Don't put stops right after it |
+| `R` | T19 sky drop, aimed: a boulder drops from above the screen where the player will be if they keep running. A shadow marks the spot. Stop and it lands ahead. Put it in the sky row with a `!` before it |
+| `r` | T19 sky drop that falls on its own column |
+| `w` | T21 arrow: flies in from the right edge of the screen at this row's height. In row 4 (head height) it misses a player on the ground and kills a jumper |
+
+Optional header: `chase: 8` sets the chaser's give-up time for the level.
 
 Rows 0-2 are usually ground (top at y = 3). The bottom row being open makes a pit; in World 2 pits
 fill with lava. Every `h c x D T G` must have a trigger (`! ? % K`), or the build fails with a message.

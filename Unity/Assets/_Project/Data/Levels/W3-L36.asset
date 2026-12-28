@@ -19,8 +19,11 @@ MonoBehaviour:
   sceneName: W3-L36
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 5
-  parTime: 42
+  parTime: 57
   trapTags:
+  - chaser
+  - arrow
+  - sky-drop
   - lava
   - hidden-spikes
   - decoy-spikes
@@ -43,25 +46,33 @@ MonoBehaviour:
 
     @x>16.5; J
 
-    @x>36.0; S; @t0.9
+    @x>48.0; S; @t0.9
 
-    R; @x>36.6; J
+    R; @x>48.6; J
 
-    @x>54.1; J
+    @x>66.1; J
 
-    @x>63.6; S; @safe1.2; R
+    @x>75.6; S; @safe1.2; R
 
-    @x>83.5; S; @px>87.5; @px<87.0; R; @x>85.5; S
+    @x>93.1; J
 
-    @x>94.5; R; J
+    @x>100.6; J
 
-    @x>103.0; J
+    @x>110.5; J
+
+    @x>142.6; S; @t1.3; R
+
+    @x>151.5; S; @px>155.5; @px<155.0; R; @x>153.5; S
+
+    @x>162.5; R; J
+
+    @x>171.0; J
 
     @g; J
 
-    @x>115.6; J
+    @x>183.6; J
 
-    @x>126.9; J
+    @x>194.9; J
 
-    @x>152.6; J'
+    @x>220.6; J'
   designNotes: 'The finale: every lie and every truth in the game, two checkpoints, and one last runaway exit.'

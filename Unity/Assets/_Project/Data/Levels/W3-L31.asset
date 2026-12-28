@@ -19,8 +19,11 @@ MonoBehaviour:
   sceneName: W3-L31
   theme: {fileID: 11400000, guid: 9ce53165b794ab481b01821d57823155, type: 2}
   difficulty: 5
-  parTime: 31
+  parTime: 42
   trapTags:
+  - chaser
+  - arrow
+  - sky-drop
   - falling-ceiling
   - trapdoor
   - checkpoint
@@ -48,13 +51,19 @@ MonoBehaviour:
 
     @x>48.1; J
 
-    @x>77.0; J
+    @x>65.1; J
+
+    @x>83.4; J0.12
+
+    @x>92.5; J
+
+    @x>99.6; J
+
+    @x>130.0; J
 
     @g; J
 
-    @x>90.4; J0.12
+    @x>145.6; S; @t1.3; R
 
-    @x>99.5; J
-
-    @x>106.6; J'
+    @x>154.6; J'
   designNotes: Every trick in the castle in one run, with two checkpoints.

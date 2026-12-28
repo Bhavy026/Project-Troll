@@ -35,6 +35,9 @@ namespace ProjectTroll.Gameplay
         private float shakeDuration;
         private float shakeAmount;
 
+        /// <summary>Screen shake setting (Settings > Screen shake).</summary>
+        public static bool ShakeEnabled = true;
+
         public Transform Target => target;
 
         public void SetBounds(float left, float right, float bottom, float top)
@@ -53,6 +56,7 @@ namespace ProjectTroll.Gameplay
         /// <summary>Brief decaying shake (e.g. on death).</summary>
         public void Shake(float amount, float duration)
         {
+            if (!ShakeEnabled) return;
             shakeAmount = amount;
             shakeDuration = shakeTime = duration;
         }

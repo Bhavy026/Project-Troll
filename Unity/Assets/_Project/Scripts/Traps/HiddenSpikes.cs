@@ -1,3 +1,4 @@
+using ProjectTroll.Audio;
 using UnityEngine;
 
 namespace ProjectTroll.Traps
@@ -38,6 +39,7 @@ namespace ProjectTroll.Traps
 
         protected override void OnActivated()
         {
+            GameAudio.PlayVaried("spikes");
             popProgress = 0f;
             SetOut(true);
         }

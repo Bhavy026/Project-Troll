@@ -10,6 +10,7 @@ using ProjectTroll.Traps;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.U2D;
 using UnityEngine.Tilemaps;
 
 namespace ProjectTroll.Tools
@@ -30,7 +31,7 @@ namespace ProjectTroll.Tools
         private const float KillY = -3f;
 
         private static readonly string[] ThemeIds = { "", "w1_meadow", "w2_foundry", "w3_castle" };
-        private const string TriggeredTraps = "hcxDTG";
+        private const string TriggeredTraps = "hcxDTGrRw";
 
         // ------------------------------------------------------------------ entry points
 
@@ -60,6 +61,7 @@ namespace ProjectTroll.Tools
             catalog.levels = defs.ToArray();
             EditorUtility.SetDirty(catalog);
 
+            MenuAssetsBuilder.Build();
             BuildBootScene();
             RegisterScenes(defs);
             AssetDatabase.SaveAssets();
@@ -77,16 +79,42 @@ namespace ProjectTroll.Tools
             EditorBuildSettings.scenes = list.ToArray();
         }
 
+        /// <summary>Boot: the main menu over a quiet meadow (statue and boulder included, because of course).</summary>
         private static void BuildBootScene()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var theme = LevelArt.Theme(ThemeIds[1]);
             var cam = new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>();
             cam.orthographic = true;
+            cam.orthographicSize = 5.625f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = Color.black;
+            cam.backgroundColor = theme.cameraBackground;
+            cam.transform.position = new Vector3(0f, 5.625f, -10f);
+            var ppc = cam.gameObject.AddComponent<PixelPerfectCamera>();
+            ppc.assetsPPU = 16;
+            ppc.refResolutionX = 320;
+            ppc.refResolutionY = 180;
+            ppc.stretchFill = true;
+
+            LevelArt.Background(theme, -12f, 12f);
+            var world = new GameObject("Scenery").transform;
+            LevelArt.Terrain(world, "Ground", theme.ground, -12f, 12f, -2f, 1.5f);
+            OnGround(world, "Characters/Player/player_idle_0.png", -6.2f, LevelArt.SortPlayer);
+            OnGround(world, "Traps/statue_0.png", 6.8f, LevelArt.SortTraps);
+            OnGround(world, "Traps/spikes.png", 3.6f, LevelArt.SortTraps);
+            OnGround(world, "Traps/boulder.png", -8.6f, LevelArt.SortTraps);
             new GameObject("Game Boot").AddComponent<GameBoot>();
             Directory.CreateDirectory(Path.GetDirectoryName(BootScenePath));
             EditorSceneManager.SaveScene(scene, BootScenePath);
+        }
+
+        /// <summary>A sprite standing on the Boot scene's ground (top at y = 1.5), whatever its pivot.</summary>
+        private static void OnGround(Transform parent, string sprite, float x, int order)
+        {
+            var go = LevelArt.Decor(parent, LevelArt.Sprite(sprite), x, 1.5f);
+            var sr = go.GetComponent<SpriteRenderer>();
+            sr.sortingOrder = order;
+            go.transform.position += Vector3.up * -sr.sprite.bounds.min.y;
         }
 
         private static string ScenePathFor(string id) => $"{SceneDir}/{id.Substring(0, 2)}/{id}.unity";
@@ -228,6 +256,73 @@ namespace ProjectTroll.Tools
                 sr.sortingOrder = LevelArt.SortTerrain + 1;
                 go.AddComponent<BoxCollider2D>().size = new Vector2(w, 1f);
                 go.AddComponent<HiddenBlock>();
+            }
+
+            // ---- Things that come for you ----
+            var shadowSprite = LevelArt.Sprite("Traps/drop_shadow.png");
+            foreach (char rc in "rR") // boulder from the sky: 'r' falls on its column, 'R' aims where the player will be
+                foreach (var cell in g.Find(rc))
+                {
+                    var go = new GameObject(rc == 'R' ? "T19 Sky Drop (aimed)" : "T19 Sky Drop");
+                    go.transform.SetParent(traps);
+                    go.transform.position = new Vector3(cell.x + 0.5f, cell.y + 0.5f, 0f);
+                    var sr = go.AddComponent<SpriteRenderer>();
+                    sr.sprite = LevelArt.Sprite("Traps/boulder.png");
+                    sr.sortingOrder = LevelArt.SortTraps + 2;
+                    var cc = go.AddComponent<CircleCollider2D>();
+                    cc.radius = 0.42f;
+                    go.AddComponent<Hazard>();
+                    var sh = new GameObject("Shadow");
+                    sh.transform.SetParent(traps);
+                    var ssr = sh.AddComponent<SpriteRenderer>();
+                    ssr.sprite = shadowSprite;
+                    ssr.sortingOrder = LevelArt.SortTraps - 2;
+                    ssr.enabled = false;
+                    var drop = go.AddComponent<SkyDrop>();
+                    drop.Configure(ssr, rc == 'R');
+                    drop.ConfigureLifecycle(0.45f, -1f, 0f, false);
+                    triggerable.Add((new Run(cell.x, cell.x, cell.y), drop));
+                }
+            foreach (var cell in g.Find('w')) // arrow from the right edge of the screen, at this row's height
+            {
+                var go = new GameObject("T21 Arrow");
+                go.transform.SetParent(traps);
+                go.transform.position = new Vector3(cell.x + 0.5f, cell.y + 0.72f, 0f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = LevelArt.Sprite("Traps/arrow.png");
+                sr.sortingOrder = LevelArt.SortTraps + 2;
+                go.AddComponent<BoxCollider2D>().size = new Vector2(0.9f, 0.16f);
+                go.AddComponent<Hazard>();
+                var wgo = new GameObject("Arrow Warning");
+                wgo.transform.SetParent(traps);
+                var wsr = wgo.AddComponent<SpriteRenderer>();
+                wsr.sprite = LevelArt.Sprite("Traps/edge_warning.png");
+                wsr.sortingOrder = LevelArt.SortTraps + 3;
+                wsr.enabled = false;
+                var arrowTrap = go.AddComponent<Arrow>();
+                arrowTrap.Configure(wsr);
+                arrowTrap.ConfigureLifecycle(0.3f, -1f, 0f, false);
+                triggerable.Add((new Run(cell.x, cell.x, cell.y), arrowTrap));
+            }
+            var statueAwake = new[] { LevelArt.Sprite("Traps/statue_1.png"), LevelArt.Sprite("Traps/statue_2.png") };
+            foreach (var cell in g.Find('a')) // stone statue that wakes when you walk past and chases you
+            {
+                var go = new GameObject("T20 Chaser (statue)");
+                go.transform.SetParent(traps);
+                go.transform.position = new Vector3(cell.x + 0.5f, cell.y + 0.5f, 0f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = LevelArt.Sprite("Traps/statue_0.png");
+                sr.sortingOrder = LevelArt.SortTraps + 1;
+                go.AddComponent<CircleCollider2D>().radius = 0.36f;
+                go.AddComponent<Hazard>().enabled = false;
+                var chaser = go.AddComponent<Chaser>();
+                chaser.Configure(sr.sprite, statueAwake, lf.ChaseTime);
+                chaser.ConfigureLifecycle(0.5f, lf.ChaseTime, 0f, false);
+                var wake = Box(traps, "Chaser Wake Trigger", new Vector2(cell.x + 2.5f, 6f), new Vector2(0.5f, 12f), true);
+                var tt = wake.AddComponent<TrapTrigger>();
+                var tso = new SerializedObject(tt);
+                LevelArt.SetArray(tso.FindProperty("traps"), new UnityEngine.Object[] { chaser });
+                tso.ApplyModifiedPropertiesWithoutUndo();
             }
 
             // Moving platforms.
@@ -717,7 +812,7 @@ namespace ProjectTroll.Tools
         {
             public string Id, Name, Route = "", Notes = "";
             public int World, Index, Difficulty = 1;
-            public float Par = 20f, Speed = 3f, TimedDown = 1.6f, TimedUp = 1.0f, TimedStagger = 0f;
+            public float Par = 20f, Speed = 3f, TimedDown = 1.6f, TimedUp = 1.0f, TimedStagger = 0f, ChaseTime = 6f;
             public string[] Tags = new string[0];
             public Grid2 Grid;
 
@@ -749,6 +844,7 @@ namespace ProjectTroll.Tools
                         case "difficulty": lf.Difficulty = int.Parse(val); break;
                         case "par": lf.Par = F(val); break;
                         case "speed": lf.Speed = F(val); break;
+                        case "chase": lf.ChaseTime = F(val); break;
                         case "tags": lf.Tags = val.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries); break;
                         case "notes": lf.Notes = val; break;
                         case "timed":
@@ -776,7 +872,7 @@ namespace ProjectTroll.Tools
                 lf.Route = string.Join("\n", route);
                 if (string.IsNullOrWhiteSpace(lf.Route)) throw new Exception("Every level needs a solution route.");
                 lf.Grid = new Grid2(gridLines);
-                const string legal = ".#=SECh^tdDcmM><:x!?kfuTGPKi%";
+                const string legal = ".#=SECh^tdDcmM><:x!?kfuTGPKi%rRwa";
                 foreach (var row in gridLines)
                     foreach (char ch in row)
                         if (ch != ' ' && legal.IndexOf(ch) < 0) throw new Exception($"Unknown grid character '{ch}'.");

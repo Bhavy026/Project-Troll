@@ -31,3 +31,6 @@ Thumbs.db
 *.swp
 # Build output
 Builds/
+
+# Unity test runner output
+Unity/TestResults-*.xml

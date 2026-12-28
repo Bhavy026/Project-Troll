@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c06a8b5806650409f2bc2d9c5c5b57, type: 3}
+  m_Name: UiSkin
+  m_EditorClassIdentifier: ProjectTroll.Runtime::ProjectTroll.UI.UiSkin
+  font: {fileID: 21300000, guid: 9b510710d47d2d6598e3dc487e2d2c79, type: 3}
+  panel: {fileID: 21300000, guid: affe2413d95ad18c093eae1785f2fa0e, type: 3}
+  cursor: {fileID: 21300000, guid: a3ff18fddef5a0500bea8b7179858d1d, type: 3}
+  skull: {fileID: 21300000, guid: 23e275a869101d2d397c44fec60312e0, type: 3}
+  clock: {fileID: 21300000, guid: 7be6f4a516c35bc3886ad75391a16881, type: 3}
+  lockIcon: {fileID: 21300000, guid: 865fd993e009e5cabac29c47976a7bc5, type: 3}
+  check: {fileID: 21300000, guid: b70ce961a551636d3a446eb329cf23ab, type: 3}
+  star: {fileID: 21300000, guid: 429a43d35a2c3b76f99e20ea36e07a9a, type: 3}
+  pixel: {fileID: 21300000, guid: c595185c614e951318b7ccc9de292ff3, type: 3}
+  titleStatue: {fileID: 21300000, guid: 5fb9121371d155767aa91342aa6e4dcc, type: 3}
+  titleBoulder: {fileID: 21300000, guid: b288f0280eccac8e5b95d1e7ac765a87, type: 3}
+  titlePlayer: {fileID: 21300000, guid: 2acd130096401605587339c2403f1d4f, type: 3}

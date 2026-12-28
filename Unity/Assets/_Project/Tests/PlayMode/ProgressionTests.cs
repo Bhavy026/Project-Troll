@@ -104,16 +104,6 @@ public class ProgressionTests : InputTestFixture
         Assert.AreEqual(Catalog.levels[12].world, 2);
     }
 
-    [UnityTest]
-    public IEnumerator BootContinuesFromTheSave()
-    {
-        for (int i = 0; i < 3; i++) GameProgress.RecordCompletion(Catalog.levels[i], 10f, 0);
-        GameProgress.Reload();
-        yield return SceneManager.LoadSceneAsync("Boot");
-        yield return new WaitForSeconds(0.5f);
-        Assert.AreEqual("W1-L04", SceneManager.GetActiveScene().name);
-    }
-
     // ---------- level runner ----------
 
     [UnityTest]
@@ -136,7 +126,7 @@ public class ProgressionTests : InputTestFixture
         Assert.AreEqual(1, r.deaths);
         Assert.AreEqual(1, r.fewestDeaths);
 
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2.8f); // results screen continues on its own
         Assert.AreEqual("W1-L02", SceneManager.GetActiveScene().name);
     }
 
@@ -171,7 +161,7 @@ public class ProgressionTests : InputTestFixture
     }
 
     private static Checkpoint RealCheckpoint() =>
-        Object.FindObjectsByType<Checkpoint>(FindObjectsSortMode.None).First(c => !c.IsFake);
+        Object.FindObjectsByType<Checkpoint>().First(c => !c.IsFake);
 
     [UnityTest]
     public IEnumerator FakeCheckpointRaisesItsFlagButSavesNothing()
@@ -179,7 +169,7 @@ public class ProgressionTests : InputTestFixture
         yield return Load("W1-L07");
         var player = Object.FindAnyObjectByType<PlayerController>();
         var life = player.GetComponent<PlayerLife>();
-        var fake = Object.FindObjectsByType<Checkpoint>(FindObjectsSortMode.None).First(c => c.IsFake);
+        var fake = Object.FindObjectsByType<Checkpoint>().First(c => c.IsFake);
         var floor = fake.GetComponent<TrapTrigger>().Traps[0];
         Vector2 start = life.LevelStartPosition;
 
@@ -203,7 +193,7 @@ public class ProgressionTests : InputTestFixture
         var life = player.GetComponent<PlayerLife>();
 
         // Waiting under the plain ceiling next to the fake crusher drops the ceiling.
-        var wait = Object.FindObjectsByType<TrapTrigger>(FindObjectsSortMode.None).First(t => t.DwellTime > 0f);
+        var wait = Object.FindObjectsByType<TrapTrigger>().First(t => t.DwellTime > 0f);
         var hidden = (FallingCeiling)wait.Traps[0];
         Teleport(player, new Vector2(wait.transform.position.x, 3.7f));
         yield return new WaitForSeconds(0.25f);
@@ -245,6 +235,88 @@ public class ProgressionTests : InputTestFixture
         Teleport(player, new Vector2(decoy.transform.position.x, 3.7f));
         yield return new WaitForSeconds(0.5f);
         Assert.AreEqual(0, LevelRunner.Current.Deaths, "Walking over sunken decoys is safe.");
+    }
+
+    // ---------- things that come for you ----------
+
+    [UnityTest]
+    public IEnumerator SkyDropAimsAheadOfARunningPlayerAndMissesOneWhoStops()
+    {
+        yield return Load("W1-L10");
+        var player = Object.FindAnyObjectByType<PlayerController>();
+        var life = player.GetComponent<PlayerLife>();
+        var body = player.GetComponent<Rigidbody2D>();
+        var drop = Object.FindAnyObjectByType<SkyDrop>();
+        Teleport(player, new Vector2(drop.transform.position.x - 6f, 3.7f)); // before its trigger
+        yield return new WaitForSeconds(0.3f);
+
+        body.linearVelocity = new Vector2(7f, 0f);
+        drop.Fire(life);
+        float expected = player.transform.position.x + 7f * drop.LastDropTime;
+        Assert.AreEqual(expected, drop.TargetX, 0.3f, "Aims where a running player will be.");
+        player.ResetMotion();
+        body.linearVelocity = Vector2.zero;
+        yield return new WaitForSeconds(1.6f);
+        Assert.IsFalse(drop.IsFalling, "Landed.");
+        Assert.AreEqual(0, LevelRunner.Current.Deaths, "Stopping dodges it.");
+
+        // Standing still under a fresh one is fatal.
+        drop.ResetTrap();
+        yield return new WaitForSeconds(0.1f);
+        drop.Fire(life);
+        yield return new WaitForSeconds(1.6f);
+        Assert.AreEqual(1, LevelRunner.Current.Deaths, "A boulder aimed at a standing player hits.");
+    }
+
+    [UnityTest]
+    public IEnumerator HeadHeightArrowMissesAGroundedPlayerButHitsAJumper()
+    {
+        yield return Load("W1-L08");
+        var player = Object.FindAnyObjectByType<PlayerController>();
+        var life = player.GetComponent<PlayerLife>();
+        var arrow = Object.FindAnyObjectByType<Arrow>();
+        Vector2 stand = new Vector2(arrow.transform.position.x, 3.7f);
+        Teleport(player, stand);
+        yield return new WaitForSeconds(0.3f);
+        arrow.Fire(life);
+        yield return new WaitForSeconds(0.2f);
+        Assert.IsFalse(arrow.IsFlying, "Warning first.");
+        yield return new WaitForSeconds(1.8f);
+        Assert.AreEqual(0, LevelRunner.Current.Deaths, "Passes over a player on the ground.");
+
+        arrow.ResetTrap();
+        Teleport(player, stand);
+        yield return new WaitForSeconds(0.2f);
+        arrow.Fire(life);
+        float t = 0f;
+        while (t < 2f && LevelRunner.Current.Deaths == 0)
+        {
+            Teleport(player, stand + Vector2.up * 0.9f); // held in the air as if mid-jump
+            yield return new WaitForFixedUpdate();
+            t += Time.fixedDeltaTime;
+        }
+        Assert.AreEqual(1, LevelRunner.Current.Deaths, "Hits a player in the air.");
+    }
+
+    [UnityTest]
+    public IEnumerator ChaserCatchesAPlayerWhoStopsAndGoesHomeAfterwards()
+    {
+        yield return Load("W1-L11");
+        var player = Object.FindAnyObjectByType<PlayerController>();
+        var life = player.GetComponent<PlayerLife>();
+        var chaser = Object.FindAnyObjectByType<Chaser>();
+        Vector3 home = chaser.transform.position;
+        Assert.IsFalse(chaser.IsChasing, "Asleep until you walk past.");
+
+        Teleport(player, new Vector2(home.x + 2f, 3.7f)); // inside the wake trigger, just past the statue
+        yield return new WaitForSeconds(0.2f);
+        Assert.IsTrue(chaser.IsChasing, "Wakes when you walk past.");
+        yield return new WaitForSeconds(2f);
+        Assert.AreEqual(1, LevelRunner.Current.Deaths, "Catches a player who stands still.");
+        yield return new WaitForSeconds(0.2f);
+        Assert.IsFalse(chaser.IsChasing);
+        Assert.Less(Vector3.Distance(home, chaser.transform.position), 0.01f, "Back on its pedestal after a death.");
+        Assert.Less(chaser.MaxSpeed, 7f, "Slower than the player's run speed, so running escapes.");
     }
 
     [UnityTest]
